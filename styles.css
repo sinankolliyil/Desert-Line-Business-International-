@@ -133,7 +133,8 @@ a {
    3. Header / Navbar
    -------------------------------------------------------------------------- */
 .main-header {
-    position: absolute;
+    position: fixed;
+    transition: transform 0.3s ease;
     top: 0;
     left: 0;
     width: 100%;
@@ -144,6 +145,10 @@ a {
     align-items: center;
     border-bottom: 2px solid #EAEAEA;
     z-index: 1000;
+}
+
+.main-header.header-hidden {
+    transform: translateY(-100%);
 }
 
 .logo-box {

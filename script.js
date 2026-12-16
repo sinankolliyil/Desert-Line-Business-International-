@@ -197,84 +197,84 @@ document.addEventListener('DOMContentLoaded', () => {
     const productsData = {
         'plumbing': {
             title: 'PLUMBING PIPES & FITTINGS',
-            image: './assets/images/plumbing.png',
+            image: './assets/images/plumbing-supplies.webp',
             desc: 'High-quality, durable pipes, valves, and fittings for residential, commercial, and industrial plumbing systems. Our range includes CPVC, PPR, GI, and stainless steel solutions built for long-term reliability.',
             spec1Label: 'MATERIAL', spec1Val: 'CPVC / PPR / GI',
             spec2Label: 'APPLICATION', spec2Val: 'Multi-Sector'
         },
         'sanitary': {
             title: 'SANITARY WARE & BATHROOM ACCESSORIES',
-            image: './assets/images/sanitary.png',
+            image: './assets/images/sanitary-ware.webp',
             desc: 'Modern, reliable sanitary fixtures, faucets, and premium bathroom accessories. Engineered for durability and aesthetic appeal in both residential and commercial environments.',
             spec1Label: 'FINISH', spec1Val: 'Chrome / Matte',
             spec2Label: 'STANDARD', spec2Val: 'ISO Certified'
         },
         'electrical': {
             title: 'ELECTRICAL SUPPLIES & ACCESSORIES',
-            image: './assets/images/electrical.png',
+            image: './assets/images/electrical-supplies.webp',
             desc: 'Comprehensive electrical solutions including cables, switches, conduits, and power distribution accessories. Suitable for light and heavy-duty industrial and commercial installations.',
             spec1Label: 'VOLTAGE', spec1Val: 'Up to 33kV',
             spec2Label: 'STANDARD', spec2Val: 'IEC / BS Certified'
         },
         'hardware': {
             title: 'HARDWARE & FASTENERS',
-            image: './assets/images/hardware.png',
+            image: './assets/images/building-hardware.webp',
             desc: 'A wide range of industrial-grade nuts, bolts, screws, anchors, and general hardware essentials. Available in carbon steel, stainless steel, and galvanised finishes for every application.',
             spec1Label: 'MATERIAL', spec1Val: 'Carbon / SS / GI',
             spec2Label: 'GRADE', spec2Val: 'Grade 4.6–12.9'
         },
         'power-tools': {
             title: 'POWER TOOLS & HAND TOOLS',
-            image: './assets/images/power_tools.png',
+            image: './assets/images/power-tools.webp',
             desc: 'Professional-grade manual and powered tools engineered for precision, durability, and performance. Includes drills, grinders, hammers, spanners, and complete tool sets.',
             spec1Label: 'POWER', spec1Val: 'Corded / Cordless',
             spec2Label: 'MOTOR', spec2Val: 'Brushless Available'
         },
         'paints': {
             title: 'PAINTS & PAINTING ACCESSORIES',
-            image: './assets/images/paints.png',
+            image: './assets/images/paints-and-coatings.webp',
             desc: 'Premium interior/exterior paints, protective coatings, and high-quality painting tools. Our range covers epoxy coatings, anti-rust primers, and decorative emulsions.',
             spec1Label: 'TYPE', spec1Val: 'Water / Oil-Based',
             spec2Label: 'COVERAGE', spec2Val: 'Up to 12 m²/L'
         },
         'chemicals': {
             title: 'CONSTRUCTION CHEMICALS',
-            image: './assets/images/chemicals.png',
+            image: './assets/images/construction-chemicals.webp',
             desc: 'Advanced sealing, bonding, and waterproofing compounds to ensure structural longevity. Includes adhesives, sealants, grouts, curing agents, and membrane systems.',
             spec1Label: 'TYPE', spec1Val: 'Adhesive / Sealant',
             spec2Label: 'STANDARD', spec2Val: 'ASTM / EN Certified'
         },
         'safety': {
             title: 'SAFETY EQUIPMENT & PPE',
-            image: './assets/images/safety.png',
+            image: './assets/images/safety-equipment.webp',
             desc: 'Certified personal protective equipment (PPE), safety gear, and fire protection solutions. Covers helmets, gloves, harnesses, fire extinguishers, and detection systems.',
             spec1Label: 'CERTIFICATION', spec1Val: 'CE / ANSI / NFPA',
             spec2Label: 'APPLICATION', spec2Val: 'Industrial / Site'
         },
         'welding': {
             title: 'WELDING EQUIPMENT & CONSUMABLES',
-            image: './assets/images/welding.png',
+            image: './assets/images/welding-equipment.webp',
             desc: 'Heavy-duty welding machines, electrodes, wires, and essential welding accessories. Suitable for MIG, TIG, ARC, and plasma cutting applications across all material types.',
             spec1Label: 'PROCESS', spec1Val: 'MIG / TIG / ARC',
             spec2Label: 'DUTY CYCLE', spec2Val: 'Up to 100%'
         },
         'oil-gas': {
             title: 'OIL & GAS FITTINGS & INDUSTRIAL VALVES',
-            image: './assets/images/oil_gas.png',
+            image: './assets/images/oil-and-gas-supplies.webp',
             desc: 'High-pressure industrial valves, flanges, and specialized fittings certified for oil and gas applications. Includes ball valves, gate valves, check valves, and API-rated components.',
             spec1Label: 'RATING', spec1Val: 'Up to ANSI 2500#',
             spec2Label: 'STANDARD', spec2Val: 'API 6D / ASME'
         },
         'gypsum': {
             title: 'GYPSUM BOARDS & CEILING SYSTEMS',
-            image: './assets/images/gypsum.png',
+            image: './assets/images/gypsum-products.webp',
             desc: 'Premium gypsum panels, framing profiles, and modern suspended ceiling system components. Available in standard, moisture-resistant, and fire-rated configurations.',
             spec1Label: 'TYPE', spec1Val: 'Standard / FR / MR',
             spec2Label: 'THICKNESS', spec2Val: '9.5mm – 15mm'
         },
         'casters': {
             title: 'HEAVY-DUTY CASTER WHEELS',
-            image: './assets/images/casters.png',
+            image: './assets/images/casters-and-wheels.webp',
             desc: 'Industrial-grade caster wheels designed for smooth mobility and high load-bearing capacities. Available in fixed, swivel, and brake configurations with polyurethane and rubber options.',
             spec1Label: 'LOAD CAPACITY', spec1Val: 'Up to 2,000 kg',
             spec2Label: 'WHEEL TYPE', spec2Val: 'PU / Rubber / Nylon'

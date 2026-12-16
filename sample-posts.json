@@ -1,0 +1,538 @@
+[
+ {
+  "title": "How to choose a cordless drill",
+  "slug": "how-to-choose-a-cordless-drill",
+  "publishedAt": "2026-12-10T08:00:00Z",
+  "summary": "Demo: what to check before you buy a cordless drill for site or home work.",
+  "cover": "/assets/images/cordless-drills.jpg",
+  "body": [
+   {
+    "_type": "block",
+    "_key": "k1",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k1s",
+      "text": "What to check before you buy a cordless drill for site or home work.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k2",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k2s",
+      "text": "What to check",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k3",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k3s",
+      "text": "Match the drill to the job you do most.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k4",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k4s",
+      "text": "Battery voltage",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k5",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k5s",
+      "text": "Chuck size",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k6",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k6s",
+      "text": "Weight and grip",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k7",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k7s",
+      "text": "Spare battery",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k8",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k8s",
+      "text": "Drill or hammer drill?",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k9",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k9s",
+      "text": "Use a hammer drill for concrete and block walls. A standard drill suits wood and metal.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k10",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k10s",
+      "text": "This is a demo article to show the design. Replace it with your own.",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Safety equipment every work site needs",
+  "slug": "safety-equipment-every-site-needs",
+  "publishedAt": "2026-12-01T08:00:00Z",
+  "summary": "Demo: a simple checklist of protective equipment for a construction site.",
+  "cover": "/assets/images/safety-equipment.webp",
+  "body": [
+   {
+    "_type": "block",
+    "_key": "k1",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k1s",
+      "text": "A simple checklist of protective equipment for a construction site.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k2",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k2s",
+      "text": "Basic checklist",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k3",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k3s",
+      "text": "Start with these items for every worker.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k4",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k4s",
+      "text": "Helmet",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k5",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k5s",
+      "text": "Safety goggles",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k6",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k6s",
+      "text": "Gloves",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k7",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k7s",
+      "text": "High-visibility vest",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k8",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k8s",
+      "text": "Safety shoes",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k9",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k9s",
+      "text": "Keep it in good shape",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k10",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k10s",
+      "text": "Check equipment regularly and replace damaged items.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k11",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k11s",
+      "text": "This is a demo article to show the design. Replace it with your own.",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Choosing paint for walls in a hot climate",
+  "slug": "choosing-paint-for-hot-climate",
+  "publishedAt": "2026-11-22T08:00:00Z",
+  "summary": "Demo: points to consider when painting walls exposed to strong sun and heat.",
+  "cover": "/assets/images/paints-and-coatings.webp",
+  "body": [
+   {
+    "_type": "block",
+    "_key": "k1",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k1s",
+      "text": "Points to consider when painting walls exposed to strong sun and heat.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k2",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k2s",
+      "text": "Inside or outside",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k3",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k3s",
+      "text": "Exterior walls need paint made for sun and weather.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k4",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k4s",
+      "text": "Primer first",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k5",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k5s",
+      "text": "Clean, dry surface",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k6",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k6s",
+      "text": "Paint in cooler hours",
+      "marks": []
+     }
+    ],
+    "listItem": "bullet",
+    "level": 1
+   },
+   {
+    "_type": "block",
+    "_key": "k7",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k7s",
+      "text": "This is a demo article to show the design. Replace it with your own.",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Plumbing pipes: copper or PVC?",
+  "slug": "copper-or-pvc-pipes",
+  "publishedAt": "2026-11-10T08:00:00Z",
+  "summary": "Demo: a short comparison of two common pipe materials.",
+  "cover": "/assets/images/plumbing-supplies.webp",
+  "body": [
+   {
+    "_type": "block",
+    "_key": "k1",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k1s",
+      "text": "A short comparison of two common pipe materials.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k2",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k2s",
+      "text": "Copper",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k3",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k3s",
+      "text": "Strong and long lasting, but costs more.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k4",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k4s",
+      "text": "PVC",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k5",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k5s",
+      "text": "Light, affordable and quick to fit. Check the pressure and temperature rating.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_type": "block",
+    "_key": "k6",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_type": "span",
+      "_key": "k6s",
+      "text": "This is a demo article to show the design. Replace it with your own.",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ }
+]

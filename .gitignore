@@ -3,3 +3,8 @@ node_modules/
 *.log
 .vscode/
 .idea/
+dist/
+.env
+.sanity/
+sent_emails/
+.claude/
