@@ -225,6 +225,37 @@ function withCategories(html, list) {
     .replace('<script src="script.js"></script>', () => `<script>window.SITE_CATEGORIES=${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n    <script src="script.js"></script>`);
 }
 
+// Structured data: tells Google and AI assistants who the business is and what a page holds.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'HardwareStore',
+  '@id': `${site}/#business`,
+  name: 'Desert Line Business International LLC',
+  alternateName: BRAND,
+  url: `${site}/`,
+  logo: `${site}/assets/images/desert-line-logo.png`,
+  image: `${site}/assets/images/cordless-drills.jpg`,
+  telephone: '+96878379088',
+  email: 'desertslineoman@gmail.com',
+  vatID: 'OM1100441368',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Building 15445, Way 8380, near BEC Warehouse, Misfah',
+    addressLocality: 'Muscat',
+    postalCode: '113',
+    addressCountry: 'OM',
+  },
+  areaServed: { '@type': 'Country', name: 'Oman' },
+  hasMap: 'https://maps.app.goo.gl/oXtdrZQpVNFSc3Y38',
+  sameAs: ['https://www.instagram.com/desertlinebusiness'],
+};
+const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+const crumbs = (...trail) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ...trail].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + path })),
+});
+
 async function write(file, data) {
   await mkdir(file.slice(0, file.lastIndexOf('/')), { recursive: true });
   await writeFile(file, data);
@@ -238,7 +269,13 @@ for (const f of ['styles.css', 'blog.css', 'script.js', 'header.js', 'hero.js', 
 
 const home = withCategories(indexHtml, categories)
   .replace('content="./assets/images/cordless-drills.jpg"', `content="${site}/assets/images/cordless-drills.jpg"`)
-  .replace('</head>', `    <link rel="canonical" href="${site}/">\n</head>`);
+  .replace('</head>', () => `    <link rel="canonical" href="${site}/">
+    <meta property="og:url" content="${site}/">
+    <meta property="og:site_name" content="${BRAND}">
+    <meta property="og:locale" content="en_OM">
+    <meta name="twitter:card" content="summary_large_image">
+    ${ld({ ...business, ...(categories.length ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Product categories', itemListElement: categories.map((c) => ({ '@type': 'OfferCatalog', name: c.title })) } } : {}) })}
+</head>`);
 await write('dist/index.html', home);
 
 await write('dist/blog/index.html', page({
@@ -258,12 +295,12 @@ for (const p of posts) {
     path: `/blog/${p.slug}/`,
     image: img(p.cover, 1200),
     type: 'article',
-    jsonLd: {
-      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary,
+    jsonLd: [crumbs(['Blog', '/blog/'], [p.title, `/blog/${p.slug}/`]), {
+      '@context': 'https://schema.org', '@type': 'BlogPosting', mainEntityOfPage: `${site}/blog/${p.slug}/`, publisher: business, headline: p.title, description: p.summary,
       datePublished: p.publishedAt, dateModified: p._updatedAt || p.publishedAt,
       image: p.cover ? img(p.cover, 1200) : undefined,
       author: { '@type': 'Organization', name: 'Desert Line Business International LLC' },
-    },
+    }],
     content: `<article class="post">
   <a class="post-back" href="/blog/">&larr; All articles</a>
   <h1>${esc(p.title)}</h1>
@@ -295,6 +332,16 @@ for (const o of offers) {
     path: `/offers/${o.slug}/`,
     image: img(o.image, 1200),
     scripts: ['offers.js'],
+    jsonLd: [crumbs(['Offers', '/offers/'], [o.title, `/offers/${o.slug}/`]), {
+      '@context': 'https://schema.org', '@type': 'Product', name: o.title,
+      description: o.summary || o.description || o.title,
+      image: o.image ? img(o.image, 1200) : undefined,
+      category: o.category || undefined,
+      offers: o.offerPrice == null ? undefined : {
+        '@type': 'Offer', price: o.offerPrice, priceCurrency: 'OMR', url: `${site}/offers/${o.slug}/`,
+        priceValidUntil: o.endDate || undefined, seller: { '@id': business['@id'] },
+      },
+    }],
     content: `<div class="offer-wrap">
   <a class="post-back offer-back" href="/offers/">&larr; All offers</a>
   <article class="offer-detail"${dates(o)}>
@@ -334,3 +381,18 @@ const urls = ['/', '/offers/', ...offers.map((o) => `/offers/${o.slug}/`), '/blo
 await write('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 await write('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`Built ${posts.length} post(s) into dist/ (${projectId ? 'Sanity' : 'sample data'}).`);
+// A plain summary of the business for AI assistants.
+const list = (title, items) => (items.length ? `\n## ${title}\n\n${items.join('\n')}\n` : '');
+await write('dist/llms.txt', `# Desert Line Business International LLC
+
+> Supplier of building materials, hardware and power tools in Misfah, Muscat, Oman.
+
+## Contact
+
+- Phone and WhatsApp: +968 7837 9088
+- Email: desertslineoman@gmail.com
+- Address: Building 15445, Way 8380, Misfah, near BEC Warehouse, Muscat, Oman
+- Website: ${site}/
+` + list('Product categories', categories.map((c) => `- ${c.title}${c.summary ? `: ${c.summary}` : ''}`))
+  + list('Current offers', offers.map((o) => `- [${o.title}](${site}/offers/${o.slug}/): ${o.badge}`))
+  + list('Articles', posts.map((p) => `- [${p.title}](${site}/blog/${p.slug}/)${p.summary ? `: ${p.summary}` : ''}`)));
