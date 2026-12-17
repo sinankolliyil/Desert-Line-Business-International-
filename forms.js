@@ -1,4 +1,4 @@
-// Every enquiry form on the site. Success is shown only when FormSubmit confirms the message.
+// Every enquiry form on the site: opens the visitor's mail app or WhatsApp with the message written.
 (() => {
     const EMAIL = 'desertslineoman@gmail.com';
     const WHATSAPP = '96878379088';
@@ -37,9 +37,7 @@
     };
 
     document.querySelectorAll('form[data-enquiry]').forEach((form) => {
-        const success = form.parentElement.querySelector('.form-success-message');
-        const error = form.querySelector('.form-error');
-        const button = form.querySelector('.btn-submit');
+        const note = form.querySelector('.form-note');
 
         form.noValidate = true; // our messages replace the browser's bubbles
         const fields = Object.keys(rules).filter((name) => form.elements[name]);
@@ -50,11 +48,12 @@
         });
         form.elements.countryCode?.addEventListener('change', () => check(form, 'phone'));
         form.addEventListener('reset', () => {
+            note.hidden = true;
             form.querySelectorAll('.field-error').forEach((note) => { note.textContent = ''; });
             form.querySelectorAll('[aria-invalid]').forEach((input) => input.removeAttribute('aria-invalid'));
         });
 
-        form.addEventListener('submit', async (e) => {
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
             const data = Object.fromEntries(new FormData(form));
             if (data._honey) return; // only bots fill the hidden field
@@ -65,40 +64,17 @@
                 return;
             }
             Object.keys(data).forEach((key) => { data[key] = data[key].trim(); });
-            if (data.phone && data.countryCode) data.phone = `${data.countryCode} ${data.phone}`;
-            delete data.countryCode;
+            const phone = data.phone ? `${data.countryCode} ${data.phone}`.trim() : '';
+            const text = [data.message, '', `Name: ${data.name}`, phone ? `Phone: ${phone}` : false, `Email: ${data.email}`]
+                .filter((line) => line !== false).join('\n');
 
-            const label = button.textContent;
-            button.textContent = 'SENDING...';
-            button.disabled = true;
-            error.hidden = true;
-            try {
-                const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify({
-                        ...data,
-                        page: location.href,
-                        _replyto: data.email,
-                        _template: 'table',
-                        _subject: form.dataset.subject || 'New enquiry from Desert Line website',
-                        _captcha: 'false',
-                    }),
-                });
-                const result = await res.json();
-                if (!res.ok || String(result.success) !== 'true') throw new Error(result.message || res.status);
-                form.reset();
-                form.style.display = 'none';
-                success.style.display = 'block';
-            } catch (err) {
-                console.error('Enquiry not sent:', err);
-                const text = `${data.message}\n\n${data.name} ${data.phone || ''} ${data.email}`;
-                error.querySelector('[data-whatsapp]').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-                error.hidden = false;
-            } finally {
-                button.textContent = label;
-                button.disabled = false;
+            if (e.submitter?.value === 'whatsapp') {
+                window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+            } else {
+                const subject = form.dataset.subject || 'New enquiry from Desert Line website';
+                window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
             }
+            note.hidden = false;
         });
     });
 })();

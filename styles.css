@@ -1954,3 +1954,13 @@ html, body {
 @media (max-width: 768px) {
     .contact-grid, .contact-grid > *, .contact-form-column, .contact-form, .contact-form .form-group { min-width: 0; max-width: 100%; }
 }
+
+.phone-row select { appearance: none; -webkit-appearance: none; padding: 0 40px 0 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.send-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.send-row .btn { flex: 1 1 140px; justify-content: center; text-align: center; }
+.form-note { margin: 0; font-size: .85rem; color: #555; }
+/* The page stays still while the mobile menu is open. */
+@media (max-width: 768px) {
+    html:has(.nav-links.active), html:has(.nav-links.active) body { overflow: hidden; }
+    .nav-links { overscroll-behavior: contain; }
+}

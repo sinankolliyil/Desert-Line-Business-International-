@@ -15,7 +15,7 @@ cd studio; node make-import.mjs; $env:SANITY_STUDIO_PROJECT_ID="YOUR_ID"; npx sa
 ```
 Add `offer` and `category` to the webhook filter: `_type in ["post","offer","category"]`.
 
-Enquiry forms use FormSubmit. The first message triggers an activation email to the business address; click its link once.
+Enquiry forms open the visitor's mail app or WhatsApp with the message already written; no form service is used.
 
 ## Host on Vercel
 1. Import the GitHub repo in Vercel and pick the branch that has the blog.

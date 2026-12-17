@@ -499,7 +499,7 @@
                 <!-- Right: Inline Contact Form -->
                 <div class="contact-form-wrapper">
                     <h3 class="form-title">SEND US A MESSAGE</h3>
-                    <form id="contactFormInline" data-enquiry class="contact-form" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
+                    <form id="contactFormInline" data-enquiry class="contact-form">
                         <div class="form-group">
                             <label for="inline-name">FULL NAME</label>
                             <input type="text" id="inline-name" name="name" required placeholder="Name">
@@ -520,8 +520,11 @@
                             <textarea id="inline-message" name="message" rows="4" required placeholder="How can we help you?"></textarea>
                         </div>
                         <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <p class="form-error" role="alert" hidden>Your message was not sent. Please try again, or <a data-whatsapp target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.</p>
-                <button type="submit" class="btn btn-dark btn-submit">SEND MESSAGE</button>
+                <div class="send-row">
+                    <button type="submit" value="mail" class="btn btn-dark btn-submit">MAIL US</button>
+                    <button type="submit" value="whatsapp" class="btn btn-outline btn-submit">WHATSAPP US</button>
+                </div>
+                <p class="form-note" role="status" hidden>Your message is ready. Press send in the app that opens. Nothing opened? Write to desertslineoman@gmail.com.</p>
                     </form>
                     <div class="form-success-message" id="inlineFormSuccess" style="display: none;">
                         <i class="fa-solid fa-circle-check success-icon"></i>
@@ -589,7 +592,7 @@
             <h2 id="modalTitle" class="modal-heading">GET IN TOUCH</h2>
             <p class="modal-sub">Fill out the form below and our team will get back to you shortly.</p>
             
-            <form id="contactForm" data-enquiry class="contact-form" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
+            <form id="contactForm" data-enquiry class="contact-form">
                 <div class="form-group">
                     <label for="name">FULL NAME</label>
                     <input type="text" id="name" name="name" required placeholder="Name">
@@ -610,8 +613,11 @@
                     <textarea id="message" name="message" rows="4" required placeholder="How can we help you?"></textarea>
                 </div>
                 <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <p class="form-error" role="alert" hidden>Your message was not sent. Please try again, or <a data-whatsapp target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.</p>
-                <button type="submit" class="btn btn-dark btn-submit">SEND MESSAGE</button>
+                <div class="send-row">
+                    <button type="submit" value="mail" class="btn btn-dark btn-submit">MAIL US</button>
+                    <button type="submit" value="whatsapp" class="btn btn-outline btn-submit">WHATSAPP US</button>
+                </div>
+                <p class="form-note" role="status" hidden>Your message is ready. Press send in the app that opens. Nothing opened? Write to desertslineoman@gmail.com.</p>
             </form>
             <div class="form-success-message" style="display: none;">
                 <i class="fa-solid fa-circle-check success-icon"></i>
