@@ -5,7 +5,7 @@ import { toHTML, escapeHTML } from '@portabletext/to-html';
 const env = process.env;
 const projectId = env.SANITY_PROJECT_ID;
 const dataset = env.SANITY_DATASET || 'production';
-const site = (env.SITE_URL || 'http://localhost:8001').replace(/\/$/, '');
+const site = (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:8001')).replace(/\/$/, '');
 const BRAND = 'Desert Line';
 
 const esc = (s) => escapeHTML(String(s ?? ''));
@@ -15,7 +15,7 @@ const day = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', mon
 async function getPosts() {
   if (!projectId) {
     // Sample posts are for local preview only, never for the live site.
-    if (env.SITE_URL) return [];
+    if (env.VERCEL_ENV === 'production' || env.SITE_URL) return [];
     return JSON.parse(await readFile('sample-posts.json', 'utf8'));
   }
   const query = `*[_type=="post" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc){
@@ -82,6 +82,7 @@ ${content}
 </main>
 ${footer}
 <script src="/header.js"></script>
+${path === '/blog/' ? '<script src="/hero.js"></script>' : ''}
 </body>
 </html>
 `;
@@ -97,6 +98,30 @@ const card = (p) => `<article class="product-card post-card">
   </div>
 </article>`;
 
+// The latest posts rotate in the hero. All slides are in the HTML, so search engines see the links.
+const hero = (posts) => {
+  const latest = posts.slice(0, 5);
+  if (!latest.length) return `<section class="blog-hero">
+  <div class="container">
+    <h1>BUILDING INSIGHTS<br>FROM DESERT LINE</h1>
+    <p>Guides and news on building materials, hardware and power tools for projects in Oman.</p>
+    <a class="btn btn-primary-white" href="#articles">READ ARTICLES</a>
+  </div>
+</section>`;
+  return `<section class="blog-hero blog-slider">
+  <h1 class="sr-only">Desert Line Blog</h1>
+  ${latest.map((p, i) => `<div class="blog-slide${i ? '' : ' active'}">
+    <div class="blog-slide-text">
+      <time class="blog-tag" datetime="${esc(p.publishedAt)}">${day(p.publishedAt)}</time>
+      <h2>${esc(p.title)}</h2>
+      <p>${esc(p.summary)}</p>
+      <a class="btn btn-dark" href="/blog/${esc(p.slug)}/">READ ARTICLE</a>
+    </div>
+    ${p.cover ? `<div class="blog-slide-media"><img src="${esc(img(p.cover, 1200))}" alt="${esc(p.coverAlt || p.title)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></div>` : ''}
+  </div>`).join('')}
+</section>`;
+};
+
 async function write(file, data) {
   await mkdir(file.slice(0, file.lastIndexOf('/')), { recursive: true });
   await writeFile(file, data);
@@ -106,7 +131,7 @@ const posts = await getPosts();
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist/assets', { recursive: true });
 // Only the files the website needs are published.
-for (const f of ['styles.css', 'blog.css', 'script.js', 'header.js', 'images', 'assets/images']) await cp(f, `dist/${f}`, { recursive: true });
+for (const f of ['styles.css', 'blog.css', 'script.js', 'header.js', 'hero.js', 'images', 'assets/images']) await cp(f, `dist/${f}`, { recursive: true });
 
 const home = indexHtml
   .replace('content="./assets/images/cordless-drills.jpg"', `content="${site}/assets/images/cordless-drills.jpg"`)
@@ -117,13 +142,7 @@ await write('dist/blog/index.html', page({
   title: `Blog | ${BRAND} Hardware & Building Materials, Oman`,
   description: 'Guides and news on construction materials, hardware and power tools in Oman from Desert Line.',
   path: '/blog/',
-  content: `<section class="blog-hero">
-  <div class="container">
-    <h1>BUILDING INSIGHTS<br>FROM DESERT LINE</h1>
-    <p>Guides and news on building materials, hardware and power tools for projects in Oman.</p>
-    <a class="btn btn-primary-white" href="#articles">READ ARTICLES</a>
-  </div>
-</section>
+  content: `${hero(posts)}
 <div class="container blog-list" id="articles">${posts.length ? `<div class="post-grid">${posts.map(card).join('')}</div>` : '<p class="blog-empty">New articles are coming soon.</p>'}</div>`,
 }));
 

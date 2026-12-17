@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/admin", "destination": "https://desertline-blog.sanity.studio", "permanent": false },
+    { "source": "/admin/", "destination": "https://desertline-blog.sanity.studio", "permanent": false }
+  ]
+}

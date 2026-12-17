@@ -8,24 +8,19 @@ Static HTML/CSS/JS site with a blog edited in Sanity. `npm run build` writes the
    ```powershell
    cd studio; npm install; $env:SANITY_STUDIO_PROJECT_ID="YOUR_ID"; npm run deploy
    ```
-## Host on your own server
-Needs Node.js 20 or newer. In the project folder on the server:
-```bash
-npm install
-SANITY_PROJECT_ID=YOUR_ID SITE_URL=https://yourdomain.com npm run build
-```
-Point the web server (Nginx or Apache) at the `dist/` folder, not at the project folder.
+## Host on Vercel
+1. Import the GitHub repo in Vercel and pick the branch that has the blog.
+2. Add the environment variables `SANITY_PROJECT_ID` and `SITE_URL` (your domain, for example `https://yourdomain.com`).
+3. In Vercel: Settings > Git > Deploy Hooks, create a hook.
+4. In sanity.io/manage: API > Webhooks, paste that URL (method POST, dataset `production`, trigger on create, update and delete, filter `_type == "post"`).
+5. Add your domain in Vercel, then submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
 
-To publish new posts automatically, run the build every 10 minutes with cron (`crontab -e`):
-```bash
-*/10 * * * * cd /path/to/project && SANITY_PROJECT_ID=YOUR_ID SITE_URL=https://yourdomain.com npm run build
-```
-After the domain is live, submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+After that, press **Publish** in the Studio and the site rebuilds by itself.
 
-Write posts in the Studio and press **Publish**. A post appears after the next build.
+`yourdomain.com/admin` redirects to the Studio. The address is set in `vercel.json`; change it if the published Studio gets a different name.
 
 ## Preview on your computer
 ```powershell
 npm install; npm run build; python -m http.server 8001 -d dist
 ```
-Without `SANITY_PROJECT_ID` and `SITE_URL` the build uses `sample-posts.json`.
+Without `SANITY_PROJECT_ID` the build uses `sample-posts.json`.
