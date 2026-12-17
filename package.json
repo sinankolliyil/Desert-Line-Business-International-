@@ -1,6 +1,7 @@
 {
   "name": "desert-line-site",
   "private": true,
+  "engines": { "node": ">=20" },
   "type": "module",
   "scripts": { "build": "node build.mjs" },
   "dependencies": { "@portabletext/to-html": "^3.0.0" }

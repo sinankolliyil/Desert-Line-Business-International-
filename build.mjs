@@ -36,7 +36,8 @@ const getPosts = () => projectId
 const getOffers = async () => (projectId
   ? await sanity(`*[_type=="offer" && defined(slug.current)] | order(_createdAt desc){
       title, "slug": slug.current, "category": category->title, badge, oldPrice, offerPrice,
-      summary, description, details, startDate, endDate, "image": image.asset->url, "imageAlt": image.alt
+      summary, description, details, startDate, endDate, "image": image.asset->url, "imageAlt": image.alt,
+      "gallery": gallery[defined(asset)]{"url": asset->url, alt}
     }`)
   : await sample('sample-offers.json')
 ).filter((o) => !o.endDate || Date.parse(endOf(o.endDate)) >= Date.now());
@@ -74,7 +75,7 @@ const footer = indexHtml
   .replaceAll('href="#', 'href="/#')
   .replaceAll('src="./', 'src="/');
 
-function page({ title, description, path, image, type = 'website', jsonLd, content, scripts = [] }) {
+function page({ title, description, path, image, type = 'website', jsonLd, content, scripts = [], noindex = false }) {
   const section = `/${path.split('/')[1]}/`;
   const url = site + path;
   const share = image || `${site}/assets/images/cordless-drills.jpg`;
@@ -85,7 +86,8 @@ function page({ title, description, path, image, type = 'website', jsonLd, conte
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(url)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url)}">`}
+<link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(share)}">
@@ -105,6 +107,7 @@ ${content}
 </main>
 ${footer}
 <script src="/header.js"></script>
+<script src="/contact-button.js"></script>
 ${scripts.map((f) => `<script src="/${f}"></script>`).join('\n')}
 </body>
 </html>
@@ -157,6 +160,28 @@ const dates = (o) => `${o.startDate ? ` data-starts="${esc(startOf(o.startDate))
 const until = (o) => (o.endDate ? `<p class="offer-until">Valid until ${day(endOf(o.endDate))}</p>` : '');
 const picture = (o, w) => (o.image ? `<img src="${esc(img(o.image, w))}" alt="${esc(o.imageAlt || o.title)}">` : '');
 
+// Main picture with thumbnails under it when the offer has more pictures.
+const gallery = (o) => {
+  const main = `<div class="offer-media">${picture(o, 1200)}</div>`;
+  if (!o.image || !o.gallery?.length) return `<div class="offer-gallery">${main}</div>`;
+  const all = [{ url: o.image, alt: o.imageAlt }, ...o.gallery];
+  return `<div class="offer-gallery">${main}<div class="offer-thumbs">${all.map((g, i) => `<button type="button" class="offer-thumb${i ? '' : ' active'}" data-full="${esc(img(g.url, 1200))}" data-alt="${esc(g.alt || o.title)}" aria-label="Show picture ${i + 1}"><img src="${esc(img(g.url, 200))}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
+};
+
+// The message already written for the customer in email and WhatsApp.
+const enquiry = (o) => [
+  'Hello, I am interested in this offer:',
+  '',
+  `Product: ${o.title}`,
+  o.category && `Category: ${o.category}`,
+  `Offer: ${o.badge}`,
+  o.offerPrice != null && `Offer price: ${price(o.offerPrice)}${o.oldPrice != null ? ` (was ${price(o.oldPrice)})` : ''}`,
+  o.endDate && `Valid until: ${day(endOf(o.endDate))}`,
+  `Link: ${site}/offers/${o.slug}/`,
+  '',
+  'Please share more details.',
+].filter((line) => line !== false && line != null && line !== 0 && line !== undefined).join('\n');
+
 const offerCard = (o) => `<article class="product-card offer-card"${dates(o)}>
   <a class="product-image-container" href="/offers/${esc(o.slug)}/">${picture(o, 700)}<span class="offer-badge">${esc(o.badge)}</span></a>
   <div class="product-info">
@@ -171,21 +196,7 @@ const offerCard = (o) => `<article class="product-card offer-card"${dates(o)}>
   </div>
 </article>`;
 
-const enquiryForm = (o) => `<section class="offer-enquiry" id="enquire">
-  <div class="contact-box">
-    <h2>ENQUIRE ABOUT THIS OFFER</h2>
-    <form class="contact-form" data-enquiry data-subject="Offer enquiry: ${esc(o.title)}" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
-      <div class="form-group"><label for="name">FULL NAME</label><input type="text" id="name" name="name" autocomplete="name" required></div>
-      <div class="form-group"><label for="phone">PHONE NUMBER</label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
-      <div class="form-group"><label for="email">EMAIL ADDRESS</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-      <div class="form-group"><label for="message">MESSAGE</label><textarea id="message" name="message" rows="4" required>I am interested in the offer: ${esc(o.title)} (${esc(o.badge)}).</textarea></div>
-      <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="form-error" role="alert" hidden>Your message was not sent. Please try again, or <a data-whatsapp target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.</p>
-      <button type="submit" class="btn btn-dark btn-submit">SEND ENQUIRY</button>
-    </form>
-    <div class="form-success-message" role="status" style="display: none;"><h3>Thank you!</h3><p>Your enquiry has been sent. We will contact you soon.</p></div>
-  </div>
-</section>`;
+const mailto = (subject, body) => `mailto:desertslineoman@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 // Home page product cards and popups from Sanity. With no categories there, index.html is left as written.
 function withCategories(html, list) {
@@ -223,7 +234,7 @@ const [posts, offers, categories] = await Promise.all([getPosts(), getOffers(), 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist/assets', { recursive: true });
 // Only the files the website needs are published.
-for (const f of ['styles.css', 'blog.css', 'script.js', 'header.js', 'hero.js', 'forms.js', 'offers.js', 'images', 'assets/images']) await cp(f, `dist/${f}`, { recursive: true });
+for (const f of ['styles.css', 'blog.css', 'script.js', 'header.js', 'hero.js', 'forms.js', 'offers.js', 'contact-button.js', 'images', 'assets/images']) await cp(f, `dist/${f}`, { recursive: true });
 
 const home = withCategories(indexHtml, categories)
   .replace('content="./assets/images/cordless-drills.jpg"', `content="${site}/assets/images/cordless-drills.jpg"`)
@@ -283,33 +294,41 @@ for (const o of offers) {
     description: o.summary || `${o.badge} on ${o.title} at Desert Line, Oman.`,
     path: `/offers/${o.slug}/`,
     image: img(o.image, 1200),
-    scripts: ['offers.js', 'forms.js'],
+    scripts: ['offers.js'],
     content: `<div class="offer-wrap">
   <a class="post-back offer-back" href="/offers/">&larr; All offers</a>
   <article class="offer-detail"${dates(o)}>
-    <div class="offer-media">${picture(o, 1200)}</div>
+    ${gallery(o)}
     <div class="offer-info">
       ${o.category ? `<span class="offer-category">${esc(o.category)}</span>` : ''}
       <h1>${esc(o.title)}</h1>
       <div class="offer-deal">
-        <span class="offer-badge">${esc(o.badge)}</span>
+        <div class="offer-row"><span class="offer-badge">${esc(o.badge)}</span><div><p class="offer-left" hidden></p>${until(o)}</div></div>
         ${prices(o)}
         ${saving(o)}
-        <p class="offer-left" hidden></p>
-        ${until(o)}
         <div class="offer-actions">
-          <a class="btn btn-dark" href="#enquire">ENQUIRE NOW</a>
-          <a class="btn btn-outline" href="${esc(whatsapp(`Hello, I am interested in the offer: ${o.title} (${o.badge}).`))}" target="_blank" rel="noopener noreferrer">WHATSAPP US</a>
+          <a class="btn btn-dark" href="${esc(mailto(`Offer enquiry: ${o.title}`, enquiry(o)))}">MAIL US</a>
+          <a class="btn btn-outline" href="${esc(whatsapp(enquiry(o)))}" target="_blank" rel="noopener noreferrer">WHATSAPP US</a>
         </div>
       </div>
-      <p>${esc(o.description || o.summary)}</p>
+      ${o.summary ? `<p>${esc(o.summary)}</p>` : ''}
+      ${o.description && o.description !== o.summary ? `<p class="offer-text">${esc(o.description)}</p>` : ''}
       ${o.details?.length ? `<ul class="offer-points">${o.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
     </div>
   </article>
-  ${enquiryForm(o)}
 </div>`,
   }));
 }
+
+// Vercel shows this for any address that does not exist.
+await write('dist/404.html', page({
+  title: `Page not found | ${BRAND}`,
+  description: 'This page does not exist.',
+  path: '/404/',
+  noindex: true,
+  content: `<div class="container not-found"><h1>PAGE NOT FOUND</h1><p>The page you are looking for has moved or does not exist.</p>
+  <p><a class="btn btn-dark" href="/">GO TO HOME</a> <a class="btn btn-outline" href="/offers/">SEE OFFERS</a></p></div>`,
+}));
 
 const urls = ['/', '/offers/', ...offers.map((o) => `/offers/${o.slug}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)];
 await write('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`);

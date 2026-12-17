@@ -1,5 +1,14 @@
 // Hides offers that have not started or have ended, even before the next rebuild.
 (() => {
+    // Picture thumbnails on an offer page.
+    const main = document.querySelector('.offer-media img');
+    const thumbs = document.querySelectorAll('.offer-thumb');
+    thumbs.forEach((thumb) => thumb.addEventListener('click', () => {
+        main.src = thumb.dataset.full;
+        main.alt = thumb.dataset.alt;
+        thumbs.forEach((t) => t.classList.toggle('active', t === thumb));
+    }));
+
     const now = Date.now();
     const live = (el) => (!el.dataset.starts || now >= Date.parse(el.dataset.starts)) && (!el.dataset.ends || now <= Date.parse(el.dataset.ends));
     document.querySelectorAll('.offer-card').forEach((card) => { card.hidden = !live(card); });

@@ -17,6 +17,6 @@ export const imageField = defineField({
   title: 'Picture',
   type: 'image',
   options: { hotspot: true },
-  fields: [defineField({ name: 'alt', title: 'Describe the picture (for Google)', type: 'string' })],
+  fields: [defineField({ name: 'alt', title: 'What is in the picture?', description: 'Helps people find it on Google. Example: yellow safety helmet.', type: 'string' })],
   validation: (r) => r.required(),
 })

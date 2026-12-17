@@ -1931,3 +1931,26 @@ html, body {
     .main-header .nav-links { gap: 1rem; }
     .main-header .nav-link { font-size: .72rem; letter-spacing: .5px; }
 }
+
+/* Floating contact button. Below the popups and the mobile menu. */
+.fab { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 990; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fab-toggle, .fab-link { display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid var(--bg-dark); cursor: pointer; text-decoration: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); }
+.fab-toggle { width: 58px; height: 58px; font-size: 1.5rem; background: var(--primary); color: var(--text-dark); }
+.fab-link { width: 50px; height: 50px; font-size: 1.35rem; }
+.fab-mail { background: #fff; color: #000; }
+.fab-whatsapp { background: #25d366; color: #fff; font-size: 1.6rem; }
+.fab-options { display: flex; flex-direction: column; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease, visibility .2s; }
+.fab.open .fab-options { opacity: 1; visibility: visible; transform: none; }
+@media (prefers-reduced-motion: reduce) { .fab-options { transition: none; } }
+
+.phone-row { display: flex; gap: 8px; }
+.phone-row select { flex: 0 0 38%; max-width: 160px; padding: 0 8px; border: 1px solid #ccc; background: #fff; color: #000; font: inherit; }
+.phone-row input { flex: 1; min-width: 0; }
+.field-error { display: block; color: #c62828; font-size: .82rem; margin-top: 4px; }
+.field-error:empty { display: none; }
+.contact-form [aria-invalid="true"] { border-color: #c62828 !important; }
+.phone-row select { width: 38%; }
+.phone-row input { width: 0; }
+@media (max-width: 768px) {
+    .contact-grid, .contact-grid > *, .contact-form-column, .contact-form, .contact-form .form-group { min-width: 0; max-width: 100%; }
+}
