@@ -1,0 +1,23 @@
+import { defineField, defineType } from 'sanity'
+import { slugField, imageField } from './fields.js'
+
+export default defineType({
+  name: 'offer',
+  title: 'Offer',
+  type: 'document',
+  fields: [
+    defineField({ name: 'title', title: 'Product name', type: 'string', validation: (r) => r.required() }),
+    slugField,
+    defineField({ name: 'category', type: 'reference', to: [{ type: 'category' }] }),
+    imageField,
+    defineField({ name: 'badge', title: 'Discount label (for example 20% OFF)', type: 'string', validation: (r) => r.required().max(20) }),
+    defineField({ name: 'oldPrice', title: 'Old price in OMR (optional)', type: 'number', validation: (r) => r.positive() }),
+    defineField({ name: 'offerPrice', title: 'Offer price in OMR (optional)', type: 'number', validation: (r) => r.positive() }),
+    defineField({ name: 'summary', title: 'Short summary (shown in Google)', type: 'string', validation: (r) => r.max(160) }),
+    defineField({ name: 'description', type: 'text', rows: 4 }),
+    defineField({ name: 'details', title: 'Key details (one per line)', type: 'array', of: [{ type: 'string' }] }),
+    defineField({ name: 'startDate', title: 'Starts on (optional)', type: 'date' }),
+    defineField({ name: 'endDate', title: 'Ends on', type: 'date', validation: (r) => r.required() }),
+  ],
+  preview: { select: { title: 'title', subtitle: 'badge', media: 'image' } },
+})

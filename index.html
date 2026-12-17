@@ -38,6 +38,7 @@
                 <li><a href="#home" class="nav-link active">HOME</a></li>
                 <li><a href="#about" class="nav-link">ABOUT</a></li>
                 <li><a href="#products" class="nav-link">PRODUCTS</a></li>
+                <li><a href="/offers/" class="nav-link">OFFERS</a></li>
                 <li><a href="/blog/" class="nav-link">BLOG</a></li>
                 <li><a href="#contact" class="nav-link">CONTACT</a></li>
             </ul>
@@ -498,7 +499,7 @@
                 <!-- Right: Inline Contact Form -->
                 <div class="contact-form-wrapper">
                     <h3 class="form-title">SEND US A MESSAGE</h3>
-                    <form id="contactFormInline" class="contact-form" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
+                    <form id="contactFormInline" data-enquiry class="contact-form" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
                         <div class="form-group">
                             <label for="inline-name">FULL NAME</label>
                             <input type="text" id="inline-name" name="name" required placeholder="Name">
@@ -508,15 +509,21 @@
                             <input type="email" id="inline-email" name="email" required placeholder="Email">
                         </div>
                         <div class="form-group">
+                    <label for="inline-phone">PHONE NUMBER</label>
+                    <input type="tel" id="inline-phone" name="phone" autocomplete="tel" placeholder="Phone (optional)">
+                </div>
+                <div class="form-group">
                             <label for="inline-message">MESSAGE</label>
                             <textarea id="inline-message" name="message" rows="4" required placeholder="How can we help you?"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-dark btn-submit">SEND MESSAGE</button>
+                        <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="form-error" role="alert" hidden>Your message was not sent. Please try again, or <a data-whatsapp target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.</p>
+                <button type="submit" class="btn btn-dark btn-submit">SEND MESSAGE</button>
                     </form>
                     <div class="form-success-message" id="inlineFormSuccess" style="display: none;">
                         <i class="fa-solid fa-circle-check success-icon"></i>
                         <h3>Thank you!</h3>
-                        <p>Your message has been sent successfully to desertslineoman@gmail.com. We'll be in touch soon.</p>
+                        <p>Your message has been sent successfully. We'll be in touch soon.</p>
                     </div>
                 </div>
             </div>
@@ -541,6 +548,7 @@
                     <li><a href="#home">HOME</a></li>
                     <li><a href="#about">ABOUT</a></li>
                     <li><a href="#products">PRODUCTS</a></li>
+                    <li><a href="/offers/">OFFERS</a></li>
                     <li><a href="/blog/">BLOG</a></li>
                     <li><a href="#contact">CONTACT</a></li>
                 </ul>
@@ -578,7 +586,7 @@
             <h2 id="modalTitle" class="modal-heading">GET IN TOUCH</h2>
             <p class="modal-sub">Fill out the form below and our team will get back to you shortly.</p>
             
-            <form id="contactForm" class="contact-form" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
+            <form id="contactForm" data-enquiry class="contact-form" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
                 <div class="form-group">
                     <label for="name">FULL NAME</label>
                     <input type="text" id="name" name="name" required placeholder="Name">
@@ -588,9 +596,15 @@
                     <input type="email" id="email" name="email" required placeholder="Email">
                 </div>
                 <div class="form-group">
+                    <label for="phone">PHONE NUMBER</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Phone (optional)">
+                </div>
+                <div class="form-group">
                     <label for="message">MESSAGE</label>
                     <textarea id="message" name="message" rows="4" required placeholder="How can we help you?"></textarea>
                 </div>
+                <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="form-error" role="alert" hidden>Your message was not sent. Please try again, or <a data-whatsapp target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.</p>
                 <button type="submit" class="btn btn-dark btn-submit">SEND MESSAGE</button>
             </form>
             <div class="form-success-message" style="display: none;">
@@ -623,5 +637,6 @@
     <!-- Scripts -->
     <script src="script.js"></script>
     <script src="header.js"></script>
+    <script src="forms.js"></script>
 </body>
 </html>

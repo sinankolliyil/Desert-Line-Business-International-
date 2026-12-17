@@ -8,3 +8,4 @@ dist/
 .sanity/
 sent_emails/
 .claude/
+studio/categories.ndjson

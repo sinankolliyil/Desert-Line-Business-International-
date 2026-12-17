@@ -12,21 +12,44 @@ const esc = (s) => escapeHTML(String(s ?? ''));
 const img = (url, w) => (url && url.includes('cdn.sanity.io') ? `${url}?w=${w}&fit=max&auto=format` : url);
 const day = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Muscat' });
 
-async function getPosts() {
-  if (!projectId) {
-    // Sample posts are for local preview only, never for the live site.
-    if (env.VERCEL_ENV === 'production' || env.SITE_URL) return [];
-    return JSON.parse(await readFile('sample-posts.json', 'utf8'));
-  }
-  const query = `*[_type=="post" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc){
-    title, "slug": slug.current, publishedAt, _updatedAt, summary,
-    "cover": cover.asset->url, "coverAlt": cover.alt,
-    body[]{..., _type=="image" => {"url": asset->url}}
-  }`;
+async function sanity(query) {
   const res = await fetch(`https://${projectId}.api.sanity.io/v2025-02-19/data/query/${dataset}?perspective=published&query=${encodeURIComponent(query)}`);
   if (!res.ok) throw new Error(`Sanity request failed: ${res.status} ${await res.text()}`);
   return (await res.json()).result;
 }
+
+// Sample content is for local preview only, never for the live site.
+async function sample(file) {
+  if (env.VERCEL_ENV === 'production' || env.SITE_URL) return [];
+  return JSON.parse(await readFile(file, 'utf8'));
+}
+
+const getPosts = () => projectId
+  ? sanity(`*[_type=="post" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc){
+      title, "slug": slug.current, publishedAt, _updatedAt, summary,
+      "cover": cover.asset->url, "coverAlt": cover.alt,
+      body[]{..., _type=="image" => {"url": asset->url}}
+    }`)
+  : sample('sample-posts.json');
+
+// Ended offers are left out. Start and end are also checked in the browser (offers.js).
+const getOffers = async () => (projectId
+  ? await sanity(`*[_type=="offer" && defined(slug.current)] | order(_createdAt desc){
+      title, "slug": slug.current, "category": category->title, badge, oldPrice, offerPrice,
+      summary, description, details, startDate, endDate, "image": image.asset->url, "imageAlt": image.alt
+    }`)
+  : await sample('sample-offers.json')
+).filter((o) => !o.endDate || Date.parse(endOf(o.endDate)) >= Date.now());
+
+const getCategories = () => projectId
+  ? sanity(`*[_type=="category" && defined(slug.current)] | order(order asc, title asc){
+      title, "slug": slug.current, summary, description, "image": image.asset->url, "imageAlt": image.alt
+    }`)
+  : [];
+
+// Offer dates are whole days in Oman time.
+const startOf = (d) => `${d}T00:00:00+04:00`;
+const endOf = (d) => `${d}T23:59:59+04:00`;
 
 const bodyHtml = (body) =>
   toHTML(body || [], {
@@ -43,8 +66,7 @@ const header = indexHtml
   .match(/<header class="main-header">[\s\S]*?<\/header>/)[0]
   .replaceAll('href="#', 'href="/#')
   .replaceAll('src="./', 'src="/')
-  .replace('class="nav-link active"', 'class="nav-link"')
-  .replace('href="/blog/" class="nav-link"', 'href="/blog/" class="nav-link active"');
+  .replace('class="nav-link active"', 'class="nav-link"');
 
 // Same footer as the home page too.
 const footer = indexHtml
@@ -52,7 +74,8 @@ const footer = indexHtml
   .replaceAll('href="#', 'href="/#')
   .replaceAll('src="./', 'src="/');
 
-function page({ title, description, path, image, type = 'website', jsonLd, content }) {
+function page({ title, description, path, image, type = 'website', jsonLd, content, scripts = [] }) {
+  const section = `/${path.split('/')[1]}/`;
   const url = site + path;
   const share = image || `${site}/assets/images/cordless-drills.jpg`;
   return `<!DOCTYPE html>
@@ -76,13 +99,13 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <link rel="stylesheet" href="/blog.css">
 </head>
 <body>
-${header}
+${header.replace(`href="${section}" class="nav-link"`, `href="${section}" class="nav-link active"`)}
 <main class="blog-main">
 ${content}
 </main>
 ${footer}
 <script src="/header.js"></script>
-${path === '/blog/' ? '<script src="/hero.js"></script>' : ''}
+${scripts.map((f) => `<script src="/${f}"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -122,18 +145,87 @@ const hero = (posts) => {
 </section>`;
 };
 
+const whatsapp = (text) => `https://wa.me/96878379088?text=${encodeURIComponent(text)}`;
+const price = (n) => `OMR ${Number(n).toFixed(3)}`;
+const prices = (o) => (o.offerPrice != null
+  ? `<p class="offer-price">${o.oldPrice != null ? `<s>Was ${price(o.oldPrice)}</s>` : ''}<strong><small>OMR</small>${Number(o.offerPrice).toFixed(3)}</strong></p>`
+  : '');
+const saving = (o) => (o.oldPrice != null && o.offerPrice != null && o.oldPrice > o.offerPrice
+  ? `<p class="offer-save">You save ${price(o.oldPrice - o.offerPrice)}</p>`
+  : '');
+const dates = (o) => `${o.startDate ? ` data-starts="${esc(startOf(o.startDate))}"` : ''}${o.endDate ? ` data-ends="${esc(endOf(o.endDate))}"` : ''}`;
+const until = (o) => (o.endDate ? `<p class="offer-until">Valid until ${day(endOf(o.endDate))}</p>` : '');
+const picture = (o, w) => (o.image ? `<img src="${esc(img(o.image, w))}" alt="${esc(o.imageAlt || o.title)}">` : '');
+
+const offerCard = (o) => `<article class="product-card offer-card"${dates(o)}>
+  <a class="product-image-container" href="/offers/${esc(o.slug)}/">${picture(o, 700)}<span class="offer-badge">${esc(o.badge)}</span></a>
+  <div class="product-info">
+    ${o.category ? `<span class="offer-category">${esc(o.category)}</span>` : ''}
+    <h2 class="product-title">${esc(o.title)}</h2>
+    <p class="offer-summary">${esc(o.summary)}</p>
+    ${prices(o)}
+    ${saving(o)}
+    <p class="offer-left" hidden></p>
+    ${until(o)}
+    <a class="btn btn-dark" href="/offers/${esc(o.slug)}/">VIEW DEAL</a>
+  </div>
+</article>`;
+
+const enquiryForm = (o) => `<section class="offer-enquiry" id="enquire">
+  <div class="contact-box">
+    <h2>ENQUIRE ABOUT THIS OFFER</h2>
+    <form class="contact-form" data-enquiry data-subject="Offer enquiry: ${esc(o.title)}" action="https://formsubmit.co/desertslineoman@gmail.com" method="POST">
+      <div class="form-group"><label for="name">FULL NAME</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+      <div class="form-group"><label for="phone">PHONE NUMBER</label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
+      <div class="form-group"><label for="email">EMAIL ADDRESS</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+      <div class="form-group"><label for="message">MESSAGE</label><textarea id="message" name="message" rows="4" required>I am interested in the offer: ${esc(o.title)} (${esc(o.badge)}).</textarea></div>
+      <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="form-error" role="alert" hidden>Your message was not sent. Please try again, or <a data-whatsapp target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>.</p>
+      <button type="submit" class="btn btn-dark btn-submit">SEND ENQUIRY</button>
+    </form>
+    <div class="form-success-message" role="status" style="display: none;"><h3>Thank you!</h3><p>Your enquiry has been sent. We will contact you soon.</p></div>
+  </div>
+</section>`;
+
+// Home page product cards and popups from Sanity. With no categories there, index.html is left as written.
+function withCategories(html, list) {
+  if (!list.length) return html;
+  const cards = list.map((c) => `<div class="product-card reveal-on-scroll">
+    <div class="product-image-container">${c.image ? `<img loading="lazy" src="${esc(img(c.image, 700))}" alt="${esc(c.imageAlt || c.title)}">` : ''}</div>
+    <div class="product-info">
+      <h3 class="product-title">${esc(c.title)}</h3>
+      <p class="product-desc">${esc(c.summary)}</p>
+      <button class="btn btn-outline view-details-btn" data-product="${esc(c.slug)}">VIEW DETAILS</button>
+    </div>
+  </div>`).join('\n');
+  const data = Object.fromEntries(list.map((c) => [c.slug, { title: c.title, image: img(c.image, 900), desc: c.description || c.summary }]));
+  const start = html.indexOf('<div class="products-grid">');
+  // The grid ends at the closing tag that balances its opening one.
+  const tags = /<div\b|<\/div>/g;
+  tags.lastIndex = start;
+  let depth = 0;
+  let match;
+  while ((match = tags.exec(html))) {
+    depth += match[0] === '</div>' ? -1 : 1;
+    if (!depth) break;
+  }
+  if (start < 0 || !match) throw new Error('products-grid not found in index.html');
+  return (html.slice(0, start) + `<div class="products-grid">\n${cards}\n` + html.slice(match.index))
+    .replace('<script src="script.js"></script>', () => `<script>window.SITE_CATEGORIES=${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n    <script src="script.js"></script>`);
+}
+
 async function write(file, data) {
   await mkdir(file.slice(0, file.lastIndexOf('/')), { recursive: true });
   await writeFile(file, data);
 }
 
-const posts = await getPosts();
+const [posts, offers, categories] = await Promise.all([getPosts(), getOffers(), getCategories()]);
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist/assets', { recursive: true });
 // Only the files the website needs are published.
-for (const f of ['styles.css', 'blog.css', 'script.js', 'header.js', 'hero.js', 'images', 'assets/images']) await cp(f, `dist/${f}`, { recursive: true });
+for (const f of ['styles.css', 'blog.css', 'script.js', 'header.js', 'hero.js', 'forms.js', 'offers.js', 'images', 'assets/images']) await cp(f, `dist/${f}`, { recursive: true });
 
-const home = indexHtml
+const home = withCategories(indexHtml, categories)
   .replace('content="./assets/images/cordless-drills.jpg"', `content="${site}/assets/images/cordless-drills.jpg"`)
   .replace('</head>', `    <link rel="canonical" href="${site}/">\n</head>`);
 await write('dist/index.html', home);
@@ -142,6 +234,7 @@ await write('dist/blog/index.html', page({
   title: `Blog | ${BRAND} Hardware & Building Materials, Oman`,
   description: 'Guides and news on construction materials, hardware and power tools in Oman from Desert Line.',
   path: '/blog/',
+  scripts: ['hero.js'],
   content: `${hero(posts)}
 <div class="container blog-list" id="articles">${posts.length ? `<div class="post-grid">${posts.map(card).join('')}</div>` : '<p class="blog-empty">New articles are coming soon.</p>'}</div>`,
 }));
@@ -171,7 +264,54 @@ for (const p of posts) {
   }));
 }
 
-const urls = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)];
+await write('dist/offers/index.html', page({
+  title: `Offers | ${BRAND} Hardware & Building Materials, Oman`,
+  description: 'Current offers on hardware, power tools and building materials from Desert Line in Oman.',
+  path: '/offers/',
+  scripts: ['offers.js'],
+  content: `<section class="offer-head"><div class="offer-wrap"><h1>TODAY'S BEST<br><em>DEALS</em></h1><p>Special prices on tools, hardware and building materials, for a limited time.</p></div></section>
+<div class="offer-wrap">
+  <div class="offer-grid">${offers.map(offerCard).join('')}</div>
+  <div class="offer-empty"${offers.length ? ' hidden' : ''}><h2>No offers right now</h2><p>New offers are added often. Ask us for today's best price.</p><a class="btn btn-dark" href="/#contact">CONTACT US</a></div>
+</div>`,
+}));
+
+for (const o of offers) {
+  if (!/^[a-z0-9-]+$/.test(o.slug)) throw new Error(`Bad slug "${o.slug}": use lowercase letters, numbers and hyphens.`);
+  await write(`dist/offers/${o.slug}/index.html`, page({
+    title: `${o.title}: ${o.badge} | ${BRAND}`,
+    description: o.summary || `${o.badge} on ${o.title} at Desert Line, Oman.`,
+    path: `/offers/${o.slug}/`,
+    image: img(o.image, 1200),
+    scripts: ['offers.js', 'forms.js'],
+    content: `<div class="offer-wrap">
+  <a class="post-back offer-back" href="/offers/">&larr; All offers</a>
+  <article class="offer-detail"${dates(o)}>
+    <div class="offer-media">${picture(o, 1200)}</div>
+    <div class="offer-info">
+      ${o.category ? `<span class="offer-category">${esc(o.category)}</span>` : ''}
+      <h1>${esc(o.title)}</h1>
+      <div class="offer-deal">
+        <span class="offer-badge">${esc(o.badge)}</span>
+        ${prices(o)}
+        ${saving(o)}
+        <p class="offer-left" hidden></p>
+        ${until(o)}
+        <div class="offer-actions">
+          <a class="btn btn-dark" href="#enquire">ENQUIRE NOW</a>
+          <a class="btn btn-outline" href="${esc(whatsapp(`Hello, I am interested in the offer: ${o.title} (${o.badge}).`))}" target="_blank" rel="noopener noreferrer">WHATSAPP US</a>
+        </div>
+      </div>
+      <p>${esc(o.description || o.summary)}</p>
+      ${o.details?.length ? `<ul class="offer-points">${o.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+    </div>
+  </article>
+  ${enquiryForm(o)}
+</div>`,
+  }));
+}
+
+const urls = ['/', '/offers/', ...offers.map((o) => `/offers/${o.slug}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)];
 await write('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 await write('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`Built ${posts.length} post(s) into dist/ (${projectId ? 'Sanity' : 'sample data'}).`);

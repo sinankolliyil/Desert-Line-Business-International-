@@ -194,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     
     // Product data registry
-    const productsData = {
+    let productsData = {
         'plumbing': {
             title: 'PLUMBING PIPES & FITTINGS',
             image: './assets/images/plumbing-supplies.webp',
@@ -281,6 +281,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // Categories edited in Sanity replace the built-in ones.
+    if (window.SITE_CATEGORIES) productsData = window.SITE_CATEGORIES;
+
     const productModal = document.getElementById('productModal');
     const viewDetailsButtons = document.querySelectorAll('.view-details-btn');
     
@@ -342,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactModal = document.getElementById('contactModal');
     const openContactButtons = document.querySelectorAll('.open-contact-modal');
     const contactForm = document.getElementById('contactForm');
-    const formSuccessMessage = document.querySelector('.form-success-message');
+    const formSuccessMessage = contactForm.parentElement.querySelector('.form-success-message');
     const messageField = document.getElementById('message');
 
     function openContactModalWithSubject(subjectText = '') {
@@ -395,111 +398,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Form Submit Event (Modal Form)
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const nameVal = document.getElementById('name').value;
-            const emailVal = document.getElementById('email').value;
-            const messageVal = messageField.value;
-
-            const submitBtn = contactForm.querySelector('.btn-submit');
-            const originalBtnText = submitBtn.textContent;
-            submitBtn.textContent = 'SENDING...';
-            submitBtn.disabled = true;
-
-            // Submit to FormSubmit endpoint targeting desertslineoman@gmail.com
-            fetch('https://formsubmit.co/ajax/desertslineoman@gmail.com', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: nameVal,
-                    email: emailVal,
-                    message: messageVal,
-                    _replyto: emailVal,
-                    _template: 'table',
-                    _subject: 'New Inquiry from Desert Line Website',
-                    _captcha: 'false'
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                submitBtn.textContent = originalBtnText;
-                submitBtn.disabled = false;
-                
-                contactForm.reset();
-                contactForm.style.display = 'none';
-                if (formSuccessMessage) formSuccessMessage.style.display = 'block';
-            })
-            .catch(error => {
-                console.error('AJAX send error, falling back to mailto:', error);
-                window.location.href = `mailto:desertslineoman@gmail.com?subject=${encodeURIComponent('Inquiry from ' + nameVal)}&body=${encodeURIComponent(messageVal + '\n\nSender Email: ' + emailVal)}`;
-                submitBtn.textContent = originalBtnText;
-                submitBtn.disabled = false;
-                contactForm.reset();
-                contactForm.style.display = 'none';
-                if (formSuccessMessage) formSuccessMessage.style.display = 'block';
-            });
-        });
-    }
-
-    // Inline Form Submit Event
-    const contactFormInline = document.getElementById('contactFormInline');
-    const inlineFormSuccess = document.getElementById('inlineFormSuccess');
-    if (contactFormInline) {
-        contactFormInline.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const nameVal = document.getElementById('inline-name').value;
-            const emailVal = document.getElementById('inline-email').value;
-            const messageVal = document.getElementById('inline-message').value;
-
-            const submitBtn = contactFormInline.querySelector('.btn-submit');
-            const originalBtnText = submitBtn.textContent;
-            submitBtn.textContent = 'SENDING...';
-            submitBtn.disabled = true;
-
-            // Submit to FormSubmit endpoint targeting desertslineoman@gmail.com
-            fetch('https://formsubmit.co/ajax/desertslineoman@gmail.com', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: nameVal,
-                    email: emailVal,
-                    message: messageVal,
-                    _replyto: emailVal,
-                    _template: 'table',
-                    _subject: 'New Inquiry from Desert Line Website',
-                    _captcha: 'false'
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                submitBtn.textContent = originalBtnText;
-                submitBtn.disabled = false;
-                
-                contactFormInline.reset();
-                contactFormInline.style.display = 'none';
-                if (inlineFormSuccess) inlineFormSuccess.style.display = 'block';
-            })
-            .catch(error => {
-                console.error('AJAX send error, falling back to mailto:', error);
-                window.location.href = `mailto:desertslineoman@gmail.com?subject=${encodeURIComponent('Inquiry from ' + nameVal)}&body=${encodeURIComponent(messageVal + '\n\nSender Email: ' + emailVal)}`;
-                submitBtn.textContent = originalBtnText;
-                submitBtn.disabled = false;
-                contactFormInline.reset();
-                contactFormInline.style.display = 'none';
-                if (inlineFormSuccess) inlineFormSuccess.style.display = 'block';
-            });
-        });
-    }
 
     // ==========================================================================
     // 6. Executive Partner Category Filtering

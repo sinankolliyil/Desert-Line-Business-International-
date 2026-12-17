@@ -1,12 +1,23 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import post from './post.js'
+import offer from './offer.js'
+import category from './category.js'
 
 export default defineConfig({
   name: 'default',
-  title: 'Desert Line Blog',
+  title: 'Desert Line',
   projectId: process.env.SANITY_STUDIO_PROJECT_ID,
   dataset: 'production',
-  plugins: [structureTool()],
-  schema: { types: [post] },
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list().title('Content').items([
+          S.documentTypeListItem('post').title('Blog'),
+          S.documentTypeListItem('offer').title('Offers'),
+          S.documentTypeListItem('category').title('Products'),
+        ]),
+    }),
+  ],
+  schema: { types: [post, offer, category] },
 })

@@ -1921,3 +1921,13 @@ html, body {
     transform: translateY(-2px);
     box-shadow: 6px 6px 0px var(--primary);
 }
+
+.form-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-error { border: 2px solid #c62828; color: #c62828; padding: 12px 14px; font-size: .95rem; }
+.form-error[hidden] { display: none; }
+.form-error a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+@media (min-width: 769px) and (max-width: 960px) {
+    .main-header .nav-links { gap: 1rem; }
+    .main-header .nav-link { font-size: .72rem; letter-spacing: .5px; }
+}

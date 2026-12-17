@@ -1,0 +1,21 @@
+// Hides offers that have not started or have ended, even before the next rebuild.
+(() => {
+    const now = Date.now();
+    const live = (el) => (!el.dataset.starts || now >= Date.parse(el.dataset.starts)) && (!el.dataset.ends || now <= Date.parse(el.dataset.ends));
+    document.querySelectorAll('.offer-card').forEach((card) => { card.hidden = !live(card); });
+    // Countdown, shown on every running offer that has an end date.
+    document.querySelectorAll('.offer-card, .offer-detail').forEach((el) => {
+        const label = el.querySelector('.offer-left');
+        if (!label || !el.dataset.ends || !live(el)) return;
+        const days = Math.floor((Date.parse(el.dataset.ends) - now) / 86400000);
+        label.textContent = days === 0 ? 'Ends today' : days === 1 ? 'Ends tomorrow' : `${days} days left`;
+        label.classList.toggle('urgent', days <= 7);
+        label.hidden = false;
+    });
+    const list = document.querySelector('.offer-grid');
+    if (list && !list.querySelector('.offer-card:not([hidden])')) document.querySelector('.offer-empty').hidden = false;
+    const detail = document.querySelector('.offer-detail');
+    if (detail && !live(detail)) {
+        detail.querySelector('.offer-deal').innerHTML = '<p class="offer-over">This offer is not available now. Contact us for current prices.</p>';
+    }
+})();
