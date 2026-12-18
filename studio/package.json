@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": { "dev": "sanity dev", "deploy": "sanity deploy" },
   "dependencies": {
+    "@sanity/ui": "^3.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "sanity": "^5.0.0",

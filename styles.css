@@ -1964,3 +1964,5 @@ html, body {
     html:has(.nav-links.active), html:has(.nav-links.active) body { overflow: hidden; }
     .nav-links { overscroll-behavior: contain; }
 }
+.contact-address-lines a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+.send-row .btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; }

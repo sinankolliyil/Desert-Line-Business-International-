@@ -3,6 +3,7 @@ import { structureTool } from 'sanity/structure'
 import post from './post.js'
 import offer from './offer.js'
 import category from './category.js'
+import { jumpToError } from './publish.js'
 
 export default defineConfig({
   name: 'default',
@@ -20,4 +21,7 @@ export default defineConfig({
     }),
   ],
   schema: { types: [post, offer, category] },
+  document: {
+    actions: (actions) => actions.map((a) => (a.action === 'publish' ? jumpToError(a) : a)),
+  },
 })
