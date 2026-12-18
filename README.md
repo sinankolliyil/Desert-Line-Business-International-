@@ -1,6 +1,6 @@
 # Desert Line website
 
-Static HTML/CSS/JS site with a blog edited in Sanity. `npm run build` writes the site to `dist/`.
+Plain HTML/CSS/JS site with blog, offers and product categories edited in Sanity. On Vercel, `api/render.mjs` builds each page from Sanity when it is visited. `npm run build` writes a full static copy to `dist/` for preview.
 
 ## One-time setup
 1. Create a free account and project at https://www.sanity.io/manage. Copy the **Project ID**. Keep the dataset name `production` (public).
@@ -13,18 +13,14 @@ The Studio has three sections: Blog, Offers and Products. To copy the current pr
 ```powershell
 cd studio; node make-import.mjs; $env:SANITY_STUDIO_PROJECT_ID="YOUR_ID"; npx sanity dataset import categories.ndjson production
 ```
-Add `offer` and `category` to the webhook filter: `_type in ["post","offer","category"]`.
-
 Enquiry forms open the visitor's mail app or WhatsApp with the message already written; no form service is used.
 
 ## Host on Vercel
-1. Import the GitHub repo in Vercel and pick the branch that has the blog.
-2. Add the environment variables `SANITY_PROJECT_ID` and `SITE_URL` (your domain, for example `https://yourdomain.com`).
-3. In Vercel: Settings > Git > Deploy Hooks, create a hook.
-4. In sanity.io/manage: API > Webhooks, paste that URL (method POST, dataset `production`, trigger on create, update and delete, filter `_type in ["post","offer","category"]`).
-5. Add your domain in Vercel, then submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+1. Import the GitHub repo in Vercel. Keep **Root Directory** as the top folder and the preset **Other**.
+2. Add your domain in Vercel, then add the environment variable `SITE_URL` (for example `https://yourdomain.com`) and redeploy.
+3. Submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
 
-After that, press **Publish** in the Studio and the site rebuilds by itself.
+Press **Publish** in the Studio and the change shows on the site in about a minute. No webhook or redeploy is needed.
 
 `yourdomain.com/admin` redirects to the Studio. The address is set in `vercel.json`; change it if the published Studio gets a different name.
 

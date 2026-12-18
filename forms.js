@@ -1,6 +1,6 @@
 // Every enquiry form on the site: opens the visitor's mail app or WhatsApp with the message written.
 (() => {
-    const EMAIL = 'desertslineoman@gmail.com';
+    const EMAIL = 'desertlineoman@gmail.com';
     const WHATSAPP = '96878379088';
 
     // One rule per field: returns a message when the value is wrong, otherwise ''.
