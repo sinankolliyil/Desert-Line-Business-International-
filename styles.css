@@ -2397,3 +2397,5 @@ html, body {
     .brands-page .brand-grid li { width: calc((100% - 12px) / 2); height: 150px; padding: 14px; gap: 8px; }
     .brands-page .brand-grid span { font-size: .8rem; }
 }
+.carousel-indicators { display: none; }
+
