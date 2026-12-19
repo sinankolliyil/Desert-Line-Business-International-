@@ -2379,3 +2379,12 @@ html, body {
 .brand-group { padding-bottom: 14px; }
 .brands-section .btn:hover { background: #111; color: #fff; }
 .brands-section .brand-marquee { margin-top: 16px; } @media (max-width: 700px) { .brands-section .brand-marquee { margin-top: 8px; } }
+/* ---- One spacing rhythm between home page sections: 80px on desktop, 48px on phones ---- */
+:root { --section-space: clamp(48px, 6vw, 80px); }
+.about-section { padding-bottom: calc(var(--section-space) / 2); }
+.about-section .about-values { margin-top: clamp(44px, 5vw, 64px); }
+.about-section .about-more { margin-top: 28px; }
+.brands-section, .products-section, .reviews-section, .contact-cta { padding-top: var(--section-space); padding-bottom: var(--section-space); }
+.brands-section { padding-top: calc(var(--section-space) / 2); padding-bottom: calc(var(--section-space) / 2); }
+.build-section { padding-top: 0; padding-bottom: 16px; }
+.products-section .section-heading { margin-bottom: clamp(28px, 3vw, 40px); }
