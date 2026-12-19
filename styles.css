@@ -2451,3 +2451,12 @@ html body .offer-card .offer-badge { border-radius: 0 0 0 14px; }
 /* No scrollbar on the page; scrolling works as before. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
+/* ==== TRIAL: logo blue instead of black for borders, shadows and buttons. Delete this block to go back. ==== */
+:root { --bg-dark: var(--logo-blue); }
+.brands-section .btn:hover { background: var(--logo-blue); color: #fff; }
+/* Vision is already blue, so its outline and shadow are yellow. */
+.about-section .about-screen .about-goals .goal-card.goal-vision { border: 0; box-shadow: 8px 8px 0 var(--primary); }
+@media (min-width: 993px) {
+    .about-section .about-screen .about-goals .goal-card.goal-vision { border: 0; box-shadow: none; filter: drop-shadow(10px 10px 0 var(--primary)); }
+    .about-section .about-screen .about-goals .goal-photo { filter: drop-shadow(4px 0 0 var(--logo-blue)) drop-shadow(-4px 0 0 var(--logo-blue)) drop-shadow(0 4px 0 var(--logo-blue)) drop-shadow(0 -4px 0 var(--logo-blue)) drop-shadow(10px 10px 0 var(--logo-blue)); }
+}
