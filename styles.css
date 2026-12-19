@@ -2388,9 +2388,53 @@ html, body {
 .brands-section { padding-top: calc(var(--section-space) / 2); padding-bottom: calc(var(--section-space) / 2); }
 .build-section { padding-top: 0; padding-bottom: 16px; }
 .products-section .section-heading { margin-bottom: clamp(28px, 3vw, 40px); }
+/* Mission, Vision and photo: white / logo blue cards with black border and solid shadow. */
+.about-section .about-goals { gap: 24px; margin-right: 16px; overflow: visible; border-radius: 0; }
+.about-section .about-goals .goal-card { margin: 0; padding: 26px 28px; background: #fff; color: var(--text-dark); border: 4px solid var(--bg-dark); border-radius: 18px; box-shadow: 12px 12px 0 var(--bg-dark); clip-path: none; }
+.about-section .about-goals .goal-card h3 { text-transform: uppercase; color: var(--text-dark); }
+.about-section .about-goals .goal-card p { color: #222; }
+.about-section .about-goals .goal-card > i { color: var(--text-dark); }
+.about-section .goal-vision::before, .about-section .goal-vision::after { display: none; }
+.about-section .about-goals .goal-photo { margin: 0; transform: none; clip-path: none; overflow: hidden; border: 4px solid var(--bg-dark); border-radius: 18px; box-shadow: 12px 12px 0 var(--bg-dark); }
+.about-section .about-goals .goal-photo img { transform: none; border-radius: 0; }
+.about-section .about-screen .about-goals .goal-card.goal-vision { background: var(--logo-blue); color: #fff; padding-right: 28px; margin: 0; }
+.about-section .about-screen .about-goals .goal-card.goal-vision h3, .about-section .about-screen .about-goals .goal-card.goal-vision > i { color: var(--primary); }
+.about-section .about-screen .about-goals .goal-card.goal-vision p { color: #e4e7f5; }
+@media (min-width: 993px) {
+    .about-section .about-screen .about-goals .goal-card { padding-top: clamp(12px, 2.2vh, 36px); padding-bottom: clamp(12px, 2.2vh, 36px); }
+    .about-section .about-screen .about-goals .goal-card p { line-height: 1.5; }
+    /* Slanted shape between Vision and the photo; the outline and shadow follow the slant. */
+    .about-section .about-screen .about-goals .goal-card.goal-vision,
+    .about-section .about-screen .about-goals .goal-photo { border: 0; box-shadow: none; overflow: visible; background: none; filter: drop-shadow(4px 0 0 #000) drop-shadow(-4px 0 0 #000) drop-shadow(0 4px 0 #000) drop-shadow(0 -4px 0 #000) drop-shadow(10px 10px 0 #000); }
+    .about-section .about-screen .about-goals .goal-card.goal-vision { margin: 4px calc(-1 * var(--slant)) 4px 4px; padding-right: calc(28px + var(--slant)); }
+    .about-section .about-screen .about-goals .goal-vision::before,
+    .about-section .about-screen .about-goals .goal-vision::after { display: block; background: var(--logo-blue); }
+    .about-section .about-screen .about-goals .goal-photo { margin: 4px 0; }
+    .about-section .about-screen .about-goals .goal-photo img { inset: 0; border-radius: 0; transform: none;
+        clip-path: polygon(calc(var(--slant) + 14px) 0, calc(100% - 14px) 0, calc(100% - 4px) 4px, 100% 14px, 100% calc(100% - 14px), calc(100% - 4px) calc(100% - 4px), calc(100% - 14px) 100%, 14px 100%, 4px calc(100% - 4px), 2px calc(100% - 14px), calc(var(--slant) - 2px) 14px, calc(var(--slant) + 3px) 4px); }
+}
+@media (max-width: 600px) {
+    .about-section .about-goals { margin-right: 8px; gap: 20px; }
+    .about-section .about-goals .goal-card, .about-section .about-goals .goal-photo { box-shadow: 8px 8px 0 var(--bg-dark); }
+    .about-section .about-goals .goal-card { padding: 20px 18px; }
+}
 /* Footer: logo blue instead of black, and space between the columns on tablets. */
 .main-footer { background: var(--logo-blue); color: #dfe3f5; }
 .main-footer .footer-top > .footer-office { background: rgba(9, 15, 50, .78); border-color: #2c3670; }
 .main-footer .footer-chips li, .main-footer .footer-top > .footer-col, .main-footer .footer-bottom, .main-footer .footer-office address, .main-footer .office-contact, .main-footer .office-top, .main-footer .footer-social a { border-color: #2c3670; }
 .footer-chips li { min-width: 0; border-radius: 10px; overflow-wrap: anywhere; }
 @media (min-width: 601px) and (max-width: 1100px) { .footer-top { column-gap: 40px; } }
+/* Space between "Who we are" and the Mission / Vision row; the right edge lines up with the card shadows. */
+.about-section .about-goals, .about-section .about-screen .about-goals { margin-top: 40px; margin-right: 12px; }
+@media (min-width: 993px) { .about-section .about-screen .about-goals { margin-top: clamp(24px, 5vh, 48px); } }
+@media (max-width: 600px) { .about-section .about-goals { margin-top: 28px; margin-right: 8px; } }
+/* Vision uses the same fixed slant as the photo, so the two edges stay parallel on every screen size. */
+@media (min-width: 993px) {
+    .about-section .about-screen .about-goals .goal-vision::after { display: none; }
+    .about-section .about-screen .about-goals .goal-vision::before { left: 0; right: 0; width: auto; border-radius: 0;
+        clip-path: polygon(14px 0, calc(100% - 14px) 0, calc(100% - 4px) 4px, calc(100% - 2px) 14px, calc(100% - var(--slant) + 2px) calc(100% - 14px), calc(100% - var(--slant) - 3px) calc(100% - 4px), calc(100% - var(--slant) - 14px) 100%, 14px 100%, 4px calc(100% - 4px), 0 calc(100% - 14px), 0 14px, 4px 4px); }
+}
+/* A steeper slant between Vision and the photo. */
+.about-section .about-goals { --slant: 90px; }
+/* Visible white space between the two slanted edges, beyond the outline and shadow. */
+@media (min-width: 993px) { .about-section .about-screen .about-goals .goal-photo { margin-left: 18px; } }
