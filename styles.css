@@ -2445,3 +2445,9 @@ html body .offer-card .offer-badge { border-radius: 0 0 0 14px; }
 .about-section .about-goals { --slant: 90px; }
 /* Visible white space between the two slanted edges, beyond the outline and shadow. */
 @media (min-width: 993px) { .about-section .about-screen .about-goals .goal-photo { margin-left: 18px; } }
+/* Footer: the photo and fade take the Vision card's blue instead of darkening it. */
+.main-footer::after { mix-blend-mode: luminosity; opacity: .28; }
+.main-footer .footer-top > .footer-office { background: rgba(14, 22, 71, .86); }
+/* No scrollbar on the page; scrolling works as before. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
