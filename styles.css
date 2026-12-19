@@ -2388,6 +2388,11 @@ html, body {
 .brands-section { padding-top: calc(var(--section-space) / 2); padding-bottom: calc(var(--section-space) / 2); }
 .build-section { padding-top: 0; padding-bottom: 16px; }
 .products-section .section-heading { margin-bottom: clamp(28px, 3vw, 40px); }
+/* ==== TRIAL: rounded corners everywhere. Delete this whole block to go back to square corners. ==== */
+html body :is(.build-card, .product-card .product-image-container, .review-card, .contact-form-wrapper, .modal-content, .product-detail-img-box, .offer-media, .blog-slide-media, .post-cover, .brand-grid li) { border-radius: 18px; }
+html body :is(.build-card, .product-card .product-image-container, .offer-media, .blog-slide-media, .modal-content) { overflow: hidden; }
+html body .modal-content { overflow-y: auto; }
+html body :is(.btn, .build-btn, .offer-share, .offer-thumb, .contact-form input, .contact-form select, .contact-form textarea, .blog-tag, .offer-badge, .offer-price strong, .detail-category, .build-logo) { border-radius: 10px; }
 /* Mission, Vision and photo: white / logo blue cards with black border and solid shadow. */
 .about-section .about-goals { gap: 24px; margin-right: 16px; overflow: visible; border-radius: 0; }
 .about-section .about-goals .goal-card { margin: 0; padding: 26px 28px; background: #fff; color: var(--text-dark); border: 4px solid var(--bg-dark); border-radius: 18px; box-shadow: 12px 12px 0 var(--bg-dark); clip-path: none; }
@@ -2418,6 +2423,8 @@ html, body {
     .about-section .about-goals .goal-card, .about-section .about-goals .goal-photo { box-shadow: 8px 8px 0 var(--bg-dark); }
     .about-section .about-goals .goal-card { padding: 20px 18px; }
 }
+/* Offer card badge sits in the top-right corner: curve only its bottom-left. */
+html body .offer-card .offer-badge { border-radius: 0 0 0 14px; }
 /* Footer: logo blue instead of black, and space between the columns on tablets. */
 .main-footer { background: var(--logo-blue); color: #dfe3f5; }
 .main-footer .footer-top > .footer-office { background: rgba(9, 15, 50, .78); border-color: #2c3670; }
