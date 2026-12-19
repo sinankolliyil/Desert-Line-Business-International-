@@ -1,6 +1,6 @@
 # Desert Line website
 
-Plain HTML/CSS/JS site with blog, offers and product categories edited in Sanity. On Vercel, `api/render.mjs` builds each page from Sanity when it is visited. `npm run build` writes a full static copy to `dist/` for preview.
+Plain HTML/CSS/JS site with blog, offers, brand logos and product categories edited in Sanity. On Vercel, `api/render.mjs` builds each page from Sanity when it is visited. `npm run build` writes a full static copy to `dist/` for preview.
 
 ## One-time setup
 1. Create a free account and project at https://www.sanity.io/manage. Copy the **Project ID**. Keep the dataset name `production` (public).

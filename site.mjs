@@ -50,6 +50,22 @@ const getCategories = () => projectId
     }`)
   : [];
 
+// Used only until brands are added in Sanity.
+const LOCAL_BRANDS = [['Makita', 'makita.png'], ['Bosch', 'bosch.png'], ['Jotun', 'jotun.png'], ['Schneider Electric', 'schneider.jpg'], ['Kistenmacher', 'kistenmacher.svg'], ['Pegler', 'pegler.jpg'], ['Grohe', 'grohe.jpg']]
+  .map(([name, file]) => ({ name, logo: `/images/logo-${file}` }));
+const getBrands = async () => {
+  const list = projectId ? await sanity(`*[_type=="brand" && defined(logo.asset)] | order(order asc, name asc){name, "logo": logo.asset->url}`) : [];
+  return list.length ? list : LOCAL_BRANDS;
+};
+const logo = (b) => `<img src="${esc(img(b.logo, 360))}" alt="${esc(b.name)}" loading="lazy">`;
+
+// The sliding row holds the list twice, so the loop has no gap.
+function marquee(brands) {
+  const row = Array.from({ length: Math.ceil(14 / brands.length) }, () => brands).flat();
+  const group = (hidden) => `<ul class="brand-group"${hidden ? ' aria-hidden="true"' : ''}>${row.map((b) => `<li>${logo(b)}</li>`).join('')}</ul>`;
+  return `<div class="brand-marquee"><div class="brand-track" style="animation-duration:${row.length * 4}s">${group(false)}${group(true)}</div></div>`;
+}
+
 // Offer dates are whole days in Oman time.
 const startOf = (d) => `${d}T00:00:00+04:00`;
 const endOf = (d) => `${d}T23:59:59+04:00`;
@@ -264,11 +280,12 @@ const files = {};
 const write = (file, data) => { files[file.replace('dist/', '')] = data; };
 // A wrong slug hides only its own page.
 const usable = (item) => /^[a-z0-9-]+$/.test(item.slug) || console.warn(`Skipped "${item.slug}": slugs use lowercase letters, numbers and hyphens.`);
-const [allPosts, allOffers, categories] = await Promise.all([getPosts(), getOffers(), getCategories()]);
+const [allPosts, allOffers, categories, brands] = await Promise.all([getPosts(), getOffers(), getCategories(), getBrands()]);
 const posts = allPosts.filter(usable);
 const offers = allOffers.filter(usable);
 
 const home = withCategories(indexHtml, categories)
+  .replace('<!-- brands -->', () => marquee(brands))
   .replace('content="./assets/images/cordless-drills.jpg"', `content="${site}/assets/images/cordless-drills.jpg"`)
   .replace('</head>', () => `    <link rel="canonical" href="${site}/">
     <meta property="og:url" content="${site}/">
@@ -341,7 +358,7 @@ for (const o of offers) {
         priceValidUntil: o.endDate || undefined, seller: { '@id': business['@id'] },
       },
     }],
-    content: `<div class="offer-wrap">
+    content: `<div class="offer-wrap offer-page">
   <a class="post-back offer-back" href="/offers/">&larr; All offers</a>
   <article class="offer-detail"${dates(o)}>
     ${gallery(o)}
@@ -366,6 +383,16 @@ for (const o of offers) {
   }));
 }
 
+await write('dist/brands/index.html', page({
+  title: `Our Brands | ${BRAND} Hardware & Building Materials, Oman`,
+  description: `Brands available from Desert Line in Oman: ${brands.slice(0, 7).map((b) => b.name).join(', ')}.`,
+  path: '/brands/',
+  jsonLd: crumbs(['Brands', '/brands/']),
+  content: `<div class="container brands-page"><h1>OUR TRUSTED BRANDS</h1><p class="brands-intro">Leading global and regional brands we supply.</p>
+  <ul class="brand-grid">${brands.map((b) => `<li>${logo(b)}<span>${esc(b.name)}</span></li>`).join('')}</ul>
+  <p class="brands-more"><a class="btn btn-dark" href="/#contact">ASK FOR A QUOTE</a></p></div>`,
+}));
+
 // Vercel shows this for any address that does not exist.
 await write('dist/404.html', page({
   title: `Page not found | ${BRAND}`,
@@ -376,7 +403,7 @@ await write('dist/404.html', page({
   <p><a class="btn btn-dark" href="/">GO TO HOME</a> <a class="btn btn-outline" href="/offers/">SEE OFFERS</a></p></div>`,
 }));
 
-const urls = ['/', '/offers/', ...offers.map((o) => `/offers/${o.slug}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)];
+const urls = ['/', '/brands/', '/offers/', ...offers.map((o) => `/offers/${o.slug}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)];
 await write('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 await write('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 // A plain summary of the business for AI assistants.

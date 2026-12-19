@@ -121,3 +121,37 @@
 .not-found { padding-top: 80px; padding-bottom: 96px; text-align: center; }
 .not-found h1 { font-family: var(--font-heading); font-weight: 900; }
 .not-found p { margin-top: 16px; }
+
+/* Offer page: fills the screen before the footer; "All offers" is a real button near the left edge. */
+.offer-wrap.offer-page { max-width: none; width: 100%; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
+.offer-page .offer-detail { max-width: 1240px; margin: 0 auto; }
+.offer-page .offer-back { display: inline-flex; align-items: center; gap: 10px; margin: 24px 0 20px; padding: 12px 22px; border: 2px solid var(--bg-dark); border-radius: 8px; background: var(--bg-light); color: var(--text-dark); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: 3px 3px 0 var(--primary); transition: transform .15s, box-shadow .15s, background .15s; }
+.offer-page .offer-back:hover, .offer-page .offer-back:focus-visible { background: var(--primary); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--bg-dark); }
+@media (min-width: 769px) {
+  .offer-page { min-height: calc(100svh - 80px); }
+  .offer-page .offer-detail { grid-template-columns: minmax(0, clamp(360px, calc(100svh - 300px), 600px)) minmax(0, 1fr); gap: 56px; padding-bottom: 48px; }
+}
+
+/* Offers list: mixed-tools banner, and the first row of offers fits one desktop screen. */
+.offer-head { background: #17191c url('/images/offers-tools.webp') right center / cover no-repeat; }
+@media (max-width: 768px) {
+  .offer-head { background-image: linear-gradient(rgba(10, 10, 10, .72), rgba(10, 10, 10, .72)), url('/images/offers-tools.webp'); }
+}
+@media (min-width: 993px) {
+  .offer-head { display: flex; align-items: center; height: clamp(150px, 26svh, 320px); padding: 0; background-image: linear-gradient(90deg, rgba(10, 10, 10, .85), rgba(10, 10, 10, .45) 40%, transparent 65%), url('/images/offers-tools.webp'); }
+  .offer-head .offer-wrap { width: 100%; }
+  .offer-head h1 { font-size: clamp(1.8rem, 6svh, 3.6rem); }
+  .offer-head p { margin-top: 8px; font-size: clamp(.85rem, 2svh, 1rem); }
+  .offer-grid.offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 18px; gap: 32px; }
+  .offer-grid .offer-card .product-image-container { aspect-ratio: auto; height: clamp(150px, calc(100svh - 80px - clamp(150px, 26svh, 320px) - 240px), 440px); }
+  .offer-grid .offer-card .product-info { display: flex; flex-flow: row wrap; align-content: flex-start; align-items: baseline; column-gap: 14px; padding-top: 10px; }
+  .offer-grid .offer-category, .offer-grid .product-title, .offer-grid .offer-price, .offer-grid .btn { flex: 0 0 100%; }
+  .offer-grid .offer-category { font-size: .7rem; }
+  .offer-grid .offer-card .product-title { font-size: 1.05rem; margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .offer-grid .offer-summary { display: none; }
+  .offer-grid .offer-price { display: flex; align-items: center; gap: 12px; }
+  .offer-grid .offer-price s { order: 2; margin: 0; font-size: .85rem; }
+  .offer-grid .offer-price strong { font-size: 1.5rem; padding: 4px 10px 5px; }
+  .offer-grid .offer-save, .offer-grid .offer-left, .offer-grid .offer-until { font-size: .75rem; margin: 6px 0 0; }
+  .offer-grid .offer-card .btn { margin-top: 10px; padding-top: 10px; padding-bottom: 10px; }
+}
