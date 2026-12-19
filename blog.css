@@ -125,8 +125,8 @@
 /* Offer page: fills the screen before the footer; "All offers" is a real button near the left edge. */
 .offer-wrap.offer-page { max-width: none; width: 100%; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
 .offer-page .offer-detail { max-width: 1240px; margin: 0 auto; }
-.offer-page .offer-back { display: inline-flex; align-items: center; gap: 10px; margin: 24px 0 20px; padding: 12px 22px; border: 2px solid var(--bg-dark); border-radius: 8px; background: var(--bg-light); color: var(--text-dark); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: 3px 3px 0 var(--primary); transition: transform .15s, box-shadow .15s, background .15s; }
-.offer-page .offer-back:hover, .offer-page .offer-back:focus-visible { background: var(--primary); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--bg-dark); }
+a.post-back:not(.offer-back), .offer-page .offer-back { display: inline-flex; align-items: center; gap: 10px; margin: 24px 0 20px; padding: 12px 22px; border: 2px solid var(--bg-dark); border-radius: 8px; background: var(--bg-light); color: var(--text-dark); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: 3px 3px 0 var(--primary); transition: transform .15s, box-shadow .15s, background .15s; }
+a.post-back:not(.offer-back):hover, a.post-back:not(.offer-back):focus-visible, .offer-page .offer-back:hover, .offer-page .offer-back:focus-visible { background: var(--primary); transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--bg-dark); }
 @media (min-width: 769px) {
   .offer-page { min-height: calc(100svh - 80px); }
   .offer-page .offer-detail { grid-template-columns: minmax(0, clamp(360px, calc(100svh - 300px), 600px)) minmax(0, 1fr); gap: 56px; padding-bottom: 48px; }
@@ -163,3 +163,7 @@
 .offer-actions .offer-share span:empty { display: none; }
 .offer-actions .offer-share i { font-size: 1.1rem; }
 @media (max-width: 768px) { .offer-actions .offer-share { width: 100%; min-height: 52px; } }
+/* "All articles" sits where "All offers" does: near the left edge, just under the header. */
+.post { padding-top: 24px; }
+.post a.post-back { position: absolute; left: clamp(16px, 3vw, 48px); margin: 0; }
+.post a.post-back + h1 { margin-top: 68px; }
