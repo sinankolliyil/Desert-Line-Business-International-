@@ -9,6 +9,22 @@
         thumbs.forEach((t) => t.classList.toggle('active', t === thumb));
     }));
 
+    // Share the offer: the phone's share sheet where there is one, otherwise copy the link.
+    const share = document.querySelector('.offer-share');
+    share?.addEventListener('click', async () => {
+        const url = location.origin + location.pathname;
+        const label = share.querySelector('span');
+        try {
+            if (navigator.share) return await navigator.share({ title: document.querySelector('h1').textContent, url });
+            await navigator.clipboard.writeText(url);
+            label.textContent = 'Link copied';
+        } catch (error) {
+            if (error.name === 'AbortError') return;
+            label.textContent = 'Copy failed';
+        }
+        setTimeout(() => { label.textContent = ''; }, 2000);
+    });
+
     const now = Date.now();
     const live = (el) => (!el.dataset.starts || now >= Date.parse(el.dataset.starts)) && (!el.dataset.ends || now <= Date.parse(el.dataset.ends));
     document.querySelectorAll('.offer-card').forEach((card) => { card.hidden = !live(card); });

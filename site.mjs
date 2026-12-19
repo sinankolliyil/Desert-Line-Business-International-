@@ -372,6 +372,7 @@ for (const o of offers) {
         <div class="offer-actions">
           <a class="btn btn-dark" href="${esc(mailto(`Offer enquiry: ${o.title}`, enquiry(o)))}">MAIL US</a>
           <a class="btn btn-outline" href="${esc(whatsapp(enquiry(o)))}" target="_blank" rel="noopener noreferrer">WHATSAPP US</a>
+          <button type="button" class="offer-share" aria-label="Share this offer" title="Share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> <span aria-live="polite"></span></button>
         </div>
       </div>
       ${o.summary ? `<p>${esc(o.summary)}</p>` : ''}

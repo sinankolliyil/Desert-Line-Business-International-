@@ -155,3 +155,11 @@
   .offer-grid .offer-save, .offer-grid .offer-left, .offer-grid .offer-until { font-size: .75rem; margin: 6px 0 0; }
   .offer-grid .offer-card .btn { margin-top: 10px; padding-top: 10px; padding-bottom: 10px; }
 }
+/* Offer cards: a square image area showing the whole photo, nothing cut. */
+.offer-grid .offer-card .product-image-container { aspect-ratio: 1; height: auto; }
+.offer-grid .offer-card .product-image-container img { object-fit: contain; width: 100%; height: 100%; }
+.offer-actions .offer-share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 52px; padding: 0 16px; border: 2px solid var(--bg-dark); background: transparent; cursor: pointer; font-family: var(--font-heading); font-size: .8rem; font-weight: 800; color: var(--text-dark); }
+.offer-actions .offer-share:hover { background: var(--bg-dark); color: #fff; }
+.offer-actions .offer-share span:empty { display: none; }
+.offer-actions .offer-share i { font-size: 1.1rem; }
+@media (max-width: 768px) { .offer-actions .offer-share { width: 100%; min-height: 52px; } }
