@@ -2388,3 +2388,9 @@ html, body {
 .brands-section { padding-top: calc(var(--section-space) / 2); padding-bottom: calc(var(--section-space) / 2); }
 .build-section { padding-top: 0; padding-bottom: 16px; }
 .products-section .section-heading { margin-bottom: clamp(28px, 3vw, 40px); }
+/* Footer: logo blue instead of black, and space between the columns on tablets. */
+.main-footer { background: var(--logo-blue); color: #dfe3f5; }
+.main-footer .footer-top > .footer-office { background: rgba(9, 15, 50, .78); border-color: #2c3670; }
+.main-footer .footer-chips li, .main-footer .footer-top > .footer-col, .main-footer .footer-bottom, .main-footer .footer-office address, .main-footer .office-contact, .main-footer .office-top, .main-footer .footer-social a { border-color: #2c3670; }
+.footer-chips li { min-width: 0; border-radius: 10px; overflow-wrap: anywhere; }
+@media (min-width: 601px) and (max-width: 1100px) { .footer-top { column-gap: 40px; } }
