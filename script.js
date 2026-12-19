@@ -433,3 +433,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// Slanted Mission-row boxes: clip-path with real arcs, redrawn when the boxes change size.
+(() => {
+    const row = document.querySelector('.about-goals');
+    const vision = row?.querySelector('.goal-vision');
+    const photo = row?.querySelector('.goal-photo');
+    if (!vision || !photo || !window.ResizeObserver || !CSS.supports('clip-path', 'path("M0 0")')) return;
+
+    // Rounds every corner of a clockwise shape with the same radius.
+    const rounded = (points, radius) => 'path("' + points.map((p, i) => {
+        const unit = (q) => { const x = q[0] - p[0], y = q[1] - p[1], l = Math.hypot(x, y); return [x / l, y / l]; };
+        const a = unit(points[(i + points.length - 1) % points.length]);
+        const b = unit(points[(i + 1) % points.length]);
+        const d = radius / Math.tan(Math.acos(a[0] * b[0] + a[1] * b[1]) / 2);
+        const at = (u) => (p[0] + u[0] * d).toFixed(2) + ' ' + (p[1] + u[1] * d).toFixed(2);
+        return (i ? 'L' : 'M') + at(a) + ' A' + radius + ' ' + radius + ' 0 0 1 ' + at(b);
+    }).join(' ') + ' Z")';
+
+    const draw = () => {
+        const slant = parseFloat(getComputedStyle(row).getPropertyValue('--slant')) || 90;
+        let w = vision.offsetWidth, h = vision.offsetHeight;
+        vision.style.setProperty('--shape', rounded([[0, 0], [w, 0], [w - slant, h], [0, h]], 18));
+        w = photo.offsetWidth; h = photo.offsetHeight;
+        photo.style.setProperty('--shape', rounded([[slant, 0], [w, 0], [w, h], [0, h]], 18));
+        // The picture sits 4px inside that outline.
+        const shift = 4 * Math.hypot(slant, h) / h - 4;
+        photo.style.setProperty('--inner', rounded([[slant * (1 - 4 / h) + shift, 0], [w - 8, 0], [w - 8, h - 8], [slant * 4 / h + shift, h - 8]], 14));
+        row.classList.add('shaped');
+    };
+    const watch = new ResizeObserver(draw);
+    watch.observe(vision);
+    watch.observe(photo);
+})();

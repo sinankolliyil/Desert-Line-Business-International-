@@ -2415,8 +2415,7 @@ html body :is(.btn, .build-btn, .offer-share, .offer-thumb, .contact-form input,
     .about-section .about-screen .about-goals .goal-vision::before,
     .about-section .about-screen .about-goals .goal-vision::after { display: block; background: var(--logo-blue); }
     .about-section .about-screen .about-goals .goal-photo { margin: 4px 0; }
-    .about-section .about-screen .about-goals .goal-photo img { inset: 0; border-radius: 0; transform: none;
-        clip-path: polygon(calc(var(--slant) + 14px) 0, calc(100% - 14px) 0, calc(100% - 4px) 4px, 100% 14px, 100% calc(100% - 14px), calc(100% - 4px) calc(100% - 4px), calc(100% - 14px) 100%, 14px 100%, 4px calc(100% - 4px), 2px calc(100% - 14px), calc(var(--slant) - 2px) 14px, calc(var(--slant) + 3px) 4px); }
+    .about-section .about-screen .about-goals .goal-photo img { inset: 0; border-radius: 0; transform: none; }
 }
 @media (max-width: 600px) {
     .about-section .about-goals { margin-right: 8px; gap: 20px; }
@@ -2435,12 +2434,6 @@ html body .offer-card .offer-badge { border-radius: 0 0 0 14px; }
 .about-section .about-goals, .about-section .about-screen .about-goals { margin-top: 40px; margin-right: 12px; }
 @media (min-width: 993px) { .about-section .about-screen .about-goals { margin-top: clamp(24px, 5vh, 48px); } }
 @media (max-width: 600px) { .about-section .about-goals { margin-top: 28px; margin-right: 8px; } }
-/* Vision uses the same fixed slant as the photo, so the two edges stay parallel on every screen size. */
-@media (min-width: 993px) {
-    .about-section .about-screen .about-goals .goal-vision::after { display: none; }
-    .about-section .about-screen .about-goals .goal-vision::before { left: 0; right: 0; width: auto; border-radius: 0;
-        clip-path: polygon(14px 0, calc(100% - 14px) 0, calc(100% - 4px) 4px, calc(100% - 2px) 14px, calc(100% - var(--slant) + 2px) calc(100% - 14px), calc(100% - var(--slant) - 3px) calc(100% - 4px), calc(100% - var(--slant) - 14px) 100%, 14px 100%, 4px calc(100% - 4px), 0 calc(100% - 14px), 0 14px, 4px 4px); }
-}
 /* A steeper slant between Vision and the photo. */
 .about-section .about-goals { --slant: 90px; }
 /* Visible white space between the two slanted edges, beyond the outline and shadow. */
@@ -2459,4 +2452,14 @@ html::-webkit-scrollbar { display: none; }
 @media (min-width: 993px) {
     .about-section .about-screen .about-goals .goal-card.goal-vision { border: 0; box-shadow: none; filter: drop-shadow(10px 10px 0 var(--primary)); }
     .about-section .about-screen .about-goals .goal-photo { filter: drop-shadow(4px 0 0 var(--logo-blue)) drop-shadow(-4px 0 0 var(--logo-blue)) drop-shadow(0 4px 0 var(--logo-blue)) drop-shadow(0 -4px 0 var(--logo-blue)) drop-shadow(10px 10px 0 var(--logo-blue)); }
+}
+/* Slanted Vision and photo with true curves (script.js works out the outline), same 18px radius as Mission. */
+@media (min-width: 993px) {
+    .about-section .about-screen .about-goals.shaped .goal-card { box-shadow: 10px 10px 0 var(--logo-blue); }
+    .about-section .about-screen .about-goals.shaped .goal-card.goal-vision { margin-top: 0; margin-bottom: 0; box-shadow: none; filter: drop-shadow(10px 10px 0 var(--primary)); }
+    .about-section .about-screen .about-goals.shaped .goal-vision::before { left: 0; right: 0; width: auto; border-radius: 0; clip-path: var(--shape); }
+    .about-section .about-screen .about-goals.shaped .goal-vision::after { display: none; }
+    .about-section .about-screen .about-goals.shaped .goal-photo { margin-top: 0; margin-bottom: 0; filter: drop-shadow(10px 10px 0 var(--logo-blue)); }
+    .about-section .about-screen .about-goals.shaped .goal-photo::before { content: ''; position: absolute; inset: 0; background: var(--logo-blue); clip-path: var(--shape); }
+    .about-section .about-screen .about-goals.shaped .goal-photo img { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); clip-path: var(--inner); }
 }
