@@ -147,7 +147,7 @@ a.post-back:not(.offer-back):hover, a.post-back:not(.offer-back):focus-visible, 
   .offer-grid .offer-card .product-info { display: flex; flex-flow: row wrap; align-content: flex-start; align-items: baseline; column-gap: 14px; padding-top: 10px; }
   .offer-grid .offer-category, .offer-grid .product-title, .offer-grid .offer-price, .offer-grid .btn { flex: 0 0 100%; }
   .offer-grid .offer-category { font-size: .7rem; }
-  .offer-grid .offer-card .product-title { font-size: 1.05rem; margin: 2px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .offer-grid .offer-card .product-title { font-size: 1.05rem; margin: 2px 0 6px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .offer-grid .offer-summary { display: none; }
   .offer-grid .offer-price { display: flex; align-items: center; gap: 12px; }
   .offer-grid .offer-price s { order: 2; margin: 0; font-size: .85rem; }

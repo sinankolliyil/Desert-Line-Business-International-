@@ -404,7 +404,37 @@ await write('dist/404.html', page({
   <p><a class="btn btn-dark" href="/">GO TO HOME</a> <a class="btn btn-outline" href="/offers/">SEE OFFERS</a></p></div>`,
 }));
 
-const urls = ['/', '/brands/', '/offers/', ...offers.map((o) => `/offers/${o.slug}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)];
+
+// Privacy and terms. They describe what this site really does: keep them true when forms or tools change.
+const contactLine = 'Desert Line Business International LLC, Building 15445, Way 8380, Misfah, Muscat, Oman (PC 113). Email <a href="mailto:desertlineoman@gmail.com">desertlineoman@gmail.com</a>, phone <a href="tel:+96878379088">+968 7837 9088</a>.';
+const legal = [
+  ['privacy', 'Privacy Policy', 'How Desert Line in Oman handles the personal details you send through this website.', [
+    ['Who we are', contactLine],
+    ['What we receive', 'When you use a form, your email app or WhatsApp opens with your message written. We receive your name, email, phone number and message only if you press send there. The website itself does not save what you type.'],
+    ['How we use it', 'Only to answer you, prepare quotes, handle orders and keep the records the law requires. We do not sell your details or send marketing you did not ask for.'],
+    ['Cookies and tracking', 'This website sets no cookies of its own and uses no analytics or advertising trackers.'],
+    ['Services that help run the site', 'The site is hosted by Vercel, loads fonts from Google Fonts, icons from cdnjs (Cloudflare) and offer and article pictures from Sanity. These services may receive technical details such as your IP address and browser type, and may process them outside Oman. Email, WhatsApp, Google Maps and Instagram follow their own privacy policies.'],
+    ['How long we keep it', 'Only as long as needed to deal with your enquiry or order, or as long as the law requires.'],
+    ['Your rights', 'Under the Oman Personal Data Protection Law (Royal Decree 6/2022) you can ask to see, correct or delete your details, or withdraw your consent. Contact us using the details above. You can also complain to the Ministry of Transport, Communications and Information Technology.'],
+    ['Changes', 'If this policy changes, the new version will be shown on this page.'],
+  ]],
+  ['terms', 'Terms of Use', 'Terms for using the Desert Line website, including offers and product information.', [
+    ['About this website', 'This website shows the products and services of Desert Line Business International LLC. It does not take orders or payments online.'],
+    ['Products and offers', 'Pictures and descriptions are a guide. Prices are in Omani Rial (OMR). An offer is valid until the date shown and while stock lasts. Please confirm price and availability with us before you buy.'],
+    ['Brands', 'Brand names and logos belong to their owners.'],
+    ['Accuracy', 'We try to keep the information correct and up to date, but it may contain errors. Tell us if you find one.'],
+    ['Law', 'These terms follow the laws of the Sultanate of Oman.'],
+    ['Contact', contactLine],
+  ]],
+];
+for (const [slug, title, description, sections] of legal) {
+  await write(`dist/${slug}/index.html`, page({
+    title: `${title} | ${BRAND}, Oman`, description, path: `/${slug}/`,
+    content: `<article class="post legal"><h1>${title}</h1>${sections.map(([h, text]) => `<h2>${h}</h2><p>${text}</p>`).join('')}</article>`,
+  }));
+}
+
+const urls = ['/', '/brands/', '/offers/', ...offers.map((o) => `/offers/${o.slug}/`), '/blog/', ...posts.map((p) => `/blog/${p.slug}/`), '/privacy/', '/terms/'];
 await write('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 await write('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 // A plain summary of the business for AI assistants.

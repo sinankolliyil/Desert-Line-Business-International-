@@ -2541,3 +2541,10 @@ html::-webkit-scrollbar { display: none; }
 .reviews-section .review-quote-icon { font-size: 3rem; line-height: .8; margin-bottom: 0; height: 32px; }
 .reviews-section .review-text { font-size: .9rem; line-height: 1.6; margin: 10px 0 14px; }
 .reviews-section .review-author { min-height: 86px; }
+/* Privacy note under the forms, legal pages, and the small-phone contact heading. */
+.form-consent { grid-column: 1 / -1; flex-basis: 100%; width: 100%; font-size: .8rem; line-height: 1.5; margin: 0 0 4px; }
+.form-consent a { color: inherit; text-decoration: underline; }
+.legal h2 { font-size: 1.15rem; margin: 26px 0 8px; }
+.legal p { line-height: 1.7; }
+.legal a { text-decoration: underline; }
+@media (max-width: 420px) { .contact-title { font-size: 2.4rem; } }
