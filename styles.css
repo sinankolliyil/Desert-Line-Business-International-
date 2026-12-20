@@ -2531,3 +2531,13 @@ html::-webkit-scrollbar { display: none; }
 .build-section .build-btn { border-radius: 50px; }
 /* Feature and core value icons stay gold, as the client asked. */
 .about-section .about-features li i, .about-section .about-values li i { color: #c99700; }
+/* Four reviews in one line on wide screens, two on tablets, one on phones. */
+.reviews-section .container { max-width: 1600px; }
+.reviews-section .reviews-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.reviews-section .review-card { display: flex; flex-direction: column; padding: 28px 24px; }
+.reviews-section .review-text { flex: 1; }
+@media (max-width: 1100px) { .reviews-section .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .reviews-section .reviews-grid { grid-template-columns: 1fr; } }
+.reviews-section .review-quote-icon { font-size: 3rem; line-height: .8; margin-bottom: 0; height: 32px; }
+.reviews-section .review-text { font-size: .9rem; line-height: 1.6; margin: 10px 0 14px; }
+.reviews-section .review-author { min-height: 86px; }
