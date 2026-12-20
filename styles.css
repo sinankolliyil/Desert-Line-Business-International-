@@ -2529,3 +2529,5 @@ html::-webkit-scrollbar { display: none; }
 /* Get in touch keeps its pill buttons and 20px corners. */
 .build-section .build-card { border-radius: 20px; }
 .build-section .build-btn { border-radius: 50px; }
+/* Feature and core value icons stay gold, as the client asked. */
+.about-section .about-features li i, .about-section .about-values li i { color: #c99700; }
