@@ -2548,3 +2548,10 @@ html::-webkit-scrollbar { display: none; }
 .legal p { line-height: 1.7; }
 .legal a { text-decoration: underline; }
 @media (max-width: 420px) { .contact-title { font-size: 2.4rem; } }
+/* Contact buttons: on hover they lift and the icon grows a little; colours stay. */
+.contact-btns-container .btn { transition: transform .2s ease; }
+.contact-btns-container .btn i { display: inline-block; transition: transform .2s ease; }
+.contact-btns-container .btn:hover { background-color: var(--bg-dark); color: var(--text-light); transform: translateY(-3px); }
+.contact-btns-container .btn:hover i { transform: scale(1.2); }
+.contact-btns-container .whatsapp-btn:hover .whatsapp-btn-icon { color: #25D366; }
+@media (prefers-reduced-motion: reduce) { .contact-btns-container .btn:hover, .contact-btns-container .btn:hover i { transform: none; } }
