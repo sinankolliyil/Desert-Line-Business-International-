@@ -344,7 +344,7 @@ await write('dist/offers/index.html', page({
 for (const o of offers) {
   await write(`dist/offers/${o.slug}/index.html`, page({
     title: `${o.title}: ${o.badge} | ${BRAND}`,
-    description: o.summary || `${o.badge} on ${o.title} at Desert Line, Oman.`,
+    description: o.summary?.length >= 50 ? o.summary : `${o.badge} on ${o.title} at Desert Line, Misfah, Muscat, Oman. ${o.summary || ''}`.trim(),
     path: `/offers/${o.slug}/`,
     image: img(o.image, 1200),
     scripts: ['offers.js'],

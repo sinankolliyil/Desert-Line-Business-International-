@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Adjust inquiry button action
                 inquireBtn.onclick = () => {
                     closeModal(productModal);
-                    openContactModalWithSubject(`Inquiry regarding: ${data.title}`);
+                    openContactModalWithSubject(`Enquiry regarding: ${data.title}`);
                 };
 
                 openModal(productModal);
