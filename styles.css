@@ -12,7 +12,7 @@
 }
 
 :root {
-    --primary: #FFC700;          /* Bright Accenting Yellow */
+    --primary: #F48521;          /* Bright Accenting Yellow */
     --bg-dark: #000000;          /* Pitch Black */
     --bg-light: #FFFFFF;         /* Crisp White */
     --bg-gray: #F5F5F5;          /* Editorial off-white/light gray */
@@ -739,7 +739,7 @@ a {
 
 .product-card:hover .product-icon-container {
     border-color: var(--primary);
-    background-color: #FFFBEE;
+    background-color: #fff6ee;
 }
 
 .product-card:hover .product-icon-container::after {
@@ -1968,14 +1968,14 @@ html, body {
 .send-row .btn { white-space: nowrap; padding-left: 14px; padding-right: 14px; }
 
 /* ---- About ---- */
-.about-section { padding: 96px 0 80px; overflow: hidden; background: radial-gradient(circle at 100% 0, rgba(255, 199, 0, .14), transparent 34%), #fff; }
+.about-section { padding: 96px 0 80px; overflow: hidden; background: radial-gradient(circle at 100% 0, rgba(244, 133, 33, .14), transparent 34%), #fff; }
 .about-wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 3vw, 40px); }
 .about-intro { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .about-photo { position: relative; aspect-ratio: 16 / 11; margin: 18px 0 0 18px; }
 .about-photo::before { content: ''; position: absolute; top: -18px; left: -18px; width: 46%; height: 62%; background: var(--primary); border-radius: 18px; }
 .about-photo::after { content: ''; position: absolute; right: -16px; bottom: -16px; width: 120px; height: 120px; background: radial-gradient(#000 2px, transparent 2.5px) 0 0 / 16px 16px; opacity: .25; }
 .about-photo img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; box-shadow: 0 24px 48px rgba(0, 0, 0, .18); }
-.about-label, .values-label { display: flex; align-items: center; gap: 14px; font-family: var(--font-heading); font-size: .85rem; font-weight: 800; letter-spacing: 3px; color: #8a6d00; }
+.about-label, .values-label { display: flex; align-items: center; gap: 14px; font-family: var(--font-heading); font-size: .85rem; font-weight: 800; letter-spacing: 3px; color: #a35408; }
 .about-label::after, .values-label::before, .values-label::after { content: ''; width: 64px; height: 2px; background: var(--primary); }
 .about-section .about-title { font-size: clamp(2.1rem, 3.6vw, 3.2rem); font-weight: 900; line-height: 1.1; margin: 12px 0 18px; padding: 0; text-transform: none; }
 .about-section .about-title::after { display: none; }
@@ -1984,13 +1984,13 @@ html, body {
 .about-features { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin-top: 34px; }
 .about-features li { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-family: var(--font-heading); font-size: .95rem; font-weight: 800; line-height: 1.25; padding: 0 12px; }
 .about-features li + li, .about-values li + li { border-left: 1px solid #e2e2e2; }
-.about-features i, .about-values li i { font-size: 1.9rem; color: #c99700; }
+.about-features i, .about-values li i { font-size: 1.9rem; color: #c2610c; }
 .about-goals { display: grid; grid-template-columns: 1fr 1.05fr .95fr; margin-top: 72px; }
 .goal-card { display: flex; gap: 22px; padding: 40px 34px; border-radius: 18px; }
 .goal-card > i { flex: 0 0 auto; font-size: 2.6rem; color: #000; }
 .goal-card h3 { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; }
 .goal-card p { font-size: .95rem; line-height: 1.75; color: #333; }
-.goal-mission, .goal-card:first-child { background: #fff3c4; margin-right: 20px; }
+.goal-mission, .goal-card:first-child { background: #fde5d0; margin-right: 20px; }
 .goal-card.goal-vision { position: relative; z-index: 1; background: #0b0b0b; margin-right: -48px; padding-right: 76px; border-radius: 18px 0 0 18px; clip-path: polygon(0 0, 100% 0, calc(100% - 48px) 100%, 0 100%); }
 .goal-vision > i, .goal-vision h3 { color: var(--primary); }
 .goal-card.goal-vision p { color: #d6d6d6; }
@@ -2213,7 +2213,7 @@ html, body {
 
 /* ---- Footer, following the client's sample in our colours ---- */
 .main-footer { position: relative; isolation: isolate; overflow: hidden; border-top: 0; padding-top: 96px; }
-.main-footer::before { content: ''; position: absolute; z-index: -1; top: -190px; left: -130px; width: 420px; height: 260px; border-radius: 50%; background: var(--primary); transform: rotate(-24deg); box-shadow: 0 16px 0 rgba(255, 199, 0, .35); }
+.main-footer::before { content: ''; position: absolute; z-index: -1; top: -190px; left: -130px; width: 420px; height: 260px; border-radius: 50%; background: var(--primary); transform: rotate(-24deg); box-shadow: 0 16px 0 rgba(244, 133, 33, .35); }
 .main-footer::after { content: ''; position: absolute; z-index: -2; top: 0; right: 0; width: 62%; height: 340px; background: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=70') center / cover; opacity: .45; -webkit-mask-image: radial-gradient(ellipse at 100% 0, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse at 100% 0, #000 20%, transparent 72%); }
 .main-footer .footer-top, .main-footer .footer-bottom { max-width: 1480px; }
 .footer-top { grid-template-columns: 1.15fr .65fr .95fr 1.5fr; gap: 0; align-items: start; }
@@ -2233,7 +2233,7 @@ html, body {
 .office-rows address { margin: 0; padding: 0; border: 0; font-style: normal; line-height: 1.7; }
 .office-contact { margin-top: 16px; padding-top: 16px; border-top: 1px solid #333; }
 .main-footer .office-map { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 130px; border-radius: 10px; color: #222; font-weight: 700; font-size: .85rem; background: linear-gradient(35deg, transparent 46%, #fff 46% 52%, transparent 52%), linear-gradient(-55deg, transparent 62%, #fff 62% 67%, transparent 67%), #e8e8e8; }
-.office-map i { font-size: 1.8rem; color: #c99700; }
+.office-map i { font-size: 1.8rem; color: #c2610c; }
 .main-footer .footer-wa, .main-footer .footer-wa:hover { display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 10px; white-space: nowrap; }
 .footer-wa i:first-child { font-size: 1.35rem; }
 .footer-bottom { align-items: center; }
@@ -2267,7 +2267,7 @@ html, body {
 
 /* ---- Reviews on white ---- */
 .reviews-section { background: #fff; border-bottom: 0; padding: 5rem 0 3rem; }
-.reviews-section .section-label { color: #8a6d00; }
+.reviews-section .section-label { color: #a35408; }
 .reviews-section .reviews-heading { color: #000; }
 .reviews-section .review-card { background: #f7f7f7; border-color: #e8e8e8; }
 .reviews-section .review-card:hover { border-color: var(--primary); }
@@ -2278,7 +2278,7 @@ html, body {
 }
 /* Footer edge to edge, with the corner and photo melting into the background. */
 .main-footer .footer-top, .main-footer .footer-bottom { max-width: none; padding-left: clamp(20px, 4vw, 80px); padding-right: clamp(20px, 4vw, 80px); }
-.main-footer::before { top: 0; left: 0; width: 65%; height: 100%; border-radius: 0; transform: none; box-shadow: none; background: radial-gradient(ellipse 75% 70% at 0 0, rgba(255, 199, 0, .30), rgba(255, 199, 0, .10) 40%, transparent 72%); }
+.main-footer::before { top: 0; left: 0; width: 65%; height: 100%; border-radius: 0; transform: none; box-shadow: none; background: radial-gradient(ellipse 75% 70% at 0 0, rgba(244, 133, 33, .30), rgba(244, 133, 33, .10) 40%, transparent 72%); }
 .main-footer::after { width: 70%; height: 420px; opacity: .35; -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000, transparent 70%); mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000, transparent 70%); }
 @media (min-width: 1101px) {
     .footer-top { grid-template-columns: 1.2fr .8fr 1fr 1.45fr; }
@@ -2298,7 +2298,7 @@ html, body {
 }
 .main-footer::before { display: none; }
 /* Our Vision in the logo's blue. */
-:root { --logo-blue: #0e1647; }
+:root { --logo-blue: #1F2E7F; }
 .about-section .goal-card.goal-vision { background-color: var(--logo-blue); }
 .about-section .goal-vision::before, .about-section .goal-vision::after { background: var(--logo-blue); }
 @media (min-width: 993px) { .about-screen .about-goals .goal-card.goal-vision { background: none; } }
@@ -2323,11 +2323,11 @@ html, body {
 .carousel-indicators { display: none; }
 
 /* ---- Get in touch banner, blue as in the client's sample ---- */
-.build-section { --navy: #04193a; --blue: #0b6bd8; --cyan: #19dcf5; --slant: 90px; background: #fff; padding: 24px clamp(16px, 2.5vw, 48px) 56px; }
+.build-section { --navy: #111a4a; --blue: #0b6bd8; --cyan: #19dcf5; --slant: 90px; background: #fff; padding: 24px clamp(16px, 2.5vw, 48px) 56px; }
 .build-card { display: grid; grid-template-columns: 2fr 3fr; background: var(--navy); color: #fff; border-radius: 18px; overflow: hidden; }
 .build-photo { position: relative; min-height: 300px; background: var(--blue); clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
 .build-photo img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(0 0, calc(100% - 28px) 0, calc(100% - var(--slant) - 28px) 100%, 0 100%); }
-.build-photo .build-logo { position: absolute; left: 20px; bottom: 20px; width: 150px; padding: 12px 14px; border-radius: 12px; background: rgba(4, 25, 58, .88); }
+.build-photo .build-logo { position: absolute; left: 20px; bottom: 20px; width: 150px; padding: 12px 14px; border-radius: 12px; background: rgba(17, 26, 74, .88); }
 .build-text { display: flex; flex-direction: column; justify-content: center; padding: 40px clamp(20px, 3.5vw, 56px); }
 .build-label { display: flex; align-items: center; gap: 14px; color: var(--cyan); font-weight: 700; letter-spacing: 1px; font-size: .9rem; }
 .build-label::after { content: ''; width: 110px; height: 2px; background: var(--cyan); opacity: .6; }
@@ -2354,8 +2354,8 @@ html, body {
 .build-card { position: relative; isolation: isolate; min-height: 340px; background: #0b0b0b; }
 .build-photo { position: absolute; z-index: -2; top: 0; bottom: 0; left: 0; width: 62%; min-height: 0; background: none; clip-path: none; }
 .build-photo img:first-child { clip-path: none; filter: sepia(.35) saturate(1.25); -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent); mask-image: linear-gradient(90deg, #000 45%, transparent); }
-.build-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 11, 11, .75), transparent 50%), linear-gradient(105deg, rgba(255, 199, 0, .30), transparent 55%); }
-.build-card::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(108deg, transparent 30%, rgba(255, 199, 0, .38) 39%, rgba(255, 199, 0, .08) 45%, transparent 52%), radial-gradient(ellipse 45% 90% at 100% 0, rgba(255, 199, 0, .16), transparent 70%); }
+.build-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 11, 11, .75), transparent 50%), linear-gradient(105deg, rgba(244, 133, 33, .30), transparent 55%); }
+.build-card::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(108deg, transparent 30%, rgba(244, 133, 33, .38) 39%, rgba(244, 133, 33, .08) 45%, transparent 52%), radial-gradient(ellipse 45% 90% at 100% 0, rgba(244, 133, 33, .16), transparent 70%); }
 .build-photo .build-logo { z-index: 1; left: 28px; bottom: 22px; width: 160px; padding: 0; background: none; border-radius: 0; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .9)); }
 .build-text { grid-column: 2; }
 .build-text p:not(.build-label) { color: #e2e2e2; }
@@ -2363,33 +2363,33 @@ html, body {
     .build-card { min-height: 0; }
     .build-photo { position: relative; width: 100%; height: 230px; }
     .build-photo img:first-child { -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
-    .build-card::after { background: radial-gradient(ellipse 100% 40% at 100% 45%, rgba(255, 199, 0, .18), transparent 70%); }
+    .build-card::after { background: radial-gradient(ellipse 100% 40% at 100% 45%, rgba(244, 133, 33, .18), transparent 70%); }
     .build-photo .build-logo { left: 16px; bottom: 12px; width: 120px; }
     .build-text { grid-column: 1; padding-top: 8px; }
 }
 /* Banner in the logo's blue with yellow; the photo stays narrow and ends before the text. */
-.build-section { --navy: #0a1f4d; }
-.build-card { background: #0a1f4d; min-height: 300px; }
+.build-section { --navy: #18245f; }
+.build-card { background: #18245f; min-height: 300px; }
 .build-photo { width: 38%; }
 .build-photo img:first-child { filter: none; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
-.build-photo::after { background: linear-gradient(0deg, rgba(10, 31, 77, .85), transparent 55%), linear-gradient(90deg, transparent 50%, rgba(10, 31, 77, .55)); }
+.build-photo::after { background: linear-gradient(0deg, rgba(24, 36, 95, .85), transparent 55%), linear-gradient(90deg, transparent 50%, rgba(24, 36, 95, .55)); }
 .build-card::after { background: radial-gradient(ellipse 40% 90% at 100% 0, rgba(46, 110, 220, .45), transparent 70%); }
 .build-photo .build-logo { left: 22px; bottom: 18px; width: 140px; }
 @media (max-width: 800px) {
     .build-card { min-height: 0; }
     .build-photo { width: 100%; height: 170px; }
     .build-photo img:first-child { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
-    .build-photo::after { background: linear-gradient(0deg, rgba(10, 31, 77, .85), transparent 60%); }
+    .build-photo::after { background: linear-gradient(0deg, rgba(24, 36, 95, .85), transparent 60%); }
     .build-photo .build-logo { width: 105px; left: 16px; bottom: 10px; }
 }
 /* Banner, refined: midnight navy, gold details, lighter type and a calm blueprint grid. */
-.build-section { --navy: #07142f; padding-top: 40px; padding-bottom: 64px; }
-.build-card { min-height: 360px; background: linear-gradient(120deg, #07142f 45%, #0d2150); border-radius: 20px; box-shadow: 0 30px 60px -28px rgba(7, 20, 47, .65); }
+.build-section { --navy: #111a4a; padding-top: 40px; padding-bottom: 64px; }
+.build-card { min-height: 360px; background: linear-gradient(120deg, #111a4a 45%, #1F2E7F); border-radius: 20px; box-shadow: 0 30px 60px -28px rgba(17, 26, 74, .65); }
 .build-card::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 40%; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
-.build-card::after { background: radial-gradient(ellipse 35% 80% at 100% 100%, rgba(255, 199, 0, .12), transparent 70%); }
+.build-card::after { background: radial-gradient(ellipse 35% 80% at 100% 100%, rgba(244, 133, 33, .12), transparent 70%); }
 .build-photo { width: 46%; }
 .build-photo img:first-child { object-position: 35% 30%; -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent); mask-image: linear-gradient(90deg, #000 50%, transparent); }
-.build-photo::after { background: linear-gradient(0deg, rgba(7, 20, 47, .7), transparent 40%); }
+.build-photo::after { background: linear-gradient(0deg, rgba(17, 26, 74, .7), transparent 40%); }
 .build-text { padding: 52px clamp(20px, 4vw, 64px); }
 .build-label { font-size: .75rem; letter-spacing: 4px; }
 .build-label::after { width: 56px; height: 1px; opacity: 1; }
@@ -2397,7 +2397,7 @@ html, body {
 .build-text p:not(.build-label) { color: #b9c4da; font-weight: 300; }
 .build-actions { margin-top: 30px; }
 .build-btn { border-width: 1px; border-color: rgba(255, 255, 255, .3); border-radius: 50px; padding: 14px 26px; font-size: .9rem; }
-.build-btn.build-call { background: linear-gradient(135deg, #ffd84d, #f0a800); border-color: transparent; box-shadow: 0 10px 24px -10px rgba(255, 190, 0, .7); }
+.build-btn.build-call { background: linear-gradient(135deg, #ff9d47, #de7414); border-color: transparent; box-shadow: 0 10px 24px -10px rgba(244, 133, 33, .7); }
 @media (max-width: 800px) {
     .build-card { min-height: 0; }
     .build-card::before { display: none; }
@@ -2489,8 +2489,8 @@ html body :is(.btn, .build-btn, .offer-share, .offer-thumb, .contact-form input,
 html body .offer-card .offer-badge { border-radius: 0 0 0 14px; }
 /* Footer: logo blue instead of black, and space between the columns on tablets. */
 .main-footer { background: var(--logo-blue); color: #dfe3f5; }
-.main-footer .footer-top > .footer-office { background: rgba(9, 15, 50, .78); border-color: #2c3670; }
-.main-footer .footer-chips li, .main-footer .footer-top > .footer-col, .main-footer .footer-bottom, .main-footer .footer-office address, .main-footer .office-contact, .main-footer .office-top, .main-footer .footer-social a { border-color: #2c3670; }
+.main-footer .footer-top > .footer-office { background: rgba(17, 26, 74, .78); border-color: #3a4a9e; }
+.main-footer .footer-chips li, .main-footer .footer-top > .footer-col, .main-footer .footer-bottom, .main-footer .footer-office address, .main-footer .office-contact, .main-footer .office-top, .main-footer .footer-social a { border-color: #3a4a9e; }
 .footer-chips li { min-width: 0; border-radius: 10px; overflow-wrap: anywhere; }
 @media (min-width: 601px) and (max-width: 1100px) { .footer-top { column-gap: 40px; } }
 /* Space between "Who we are" and the Mission / Vision row; the right edge lines up with the card shadows. */
@@ -2503,7 +2503,7 @@ html body .offer-card .offer-badge { border-radius: 0 0 0 14px; }
 @media (min-width: 993px) { .about-section .about-screen .about-goals .goal-photo { margin-left: 18px; } }
 /* Footer: the photo and fade take the Vision card's blue instead of darkening it. */
 .main-footer::after { mix-blend-mode: luminosity; opacity: .28; }
-.main-footer .footer-top > .footer-office { background: rgba(14, 22, 71, .86); }
+.main-footer .footer-top > .footer-office { background: rgba(31, 46, 127, .86); }
 /* No scrollbar on the page; scrolling works as before. */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
