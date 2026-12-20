@@ -9,6 +9,8 @@
     { "source": "/brands/", "destination": "/api/render?path=/brands/" },
     { "source": "/offers/", "destination": "/api/render?path=/offers/" },
     { "source": "/offers/:slug/", "destination": "/api/render?path=/offers/:slug/" },
+    { "source": "/privacy/", "destination": "/api/render?path=/privacy/" },
+    { "source": "/terms/", "destination": "/api/render?path=/terms/" },
     { "source": "/blog/", "destination": "/api/render?path=/blog/" },
     { "source": "/blog/:slug/", "destination": "/api/render?path=/blog/:slug/" },
     { "source": "/sitemap.xml", "destination": "/api/render?path=/sitemap.xml" },
