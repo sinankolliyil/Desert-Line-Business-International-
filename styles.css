@@ -2322,26 +2322,89 @@ html, body {
 @media (max-width: 600px) { .brands-section .btn { padding: 6px 14px; font-size: .7rem; } }
 .carousel-indicators { display: none; }
 
-/* ---- Get in touch banner, in the same style as the contact section ---- */
-.build-section { background: #fff; padding: 32px clamp(16px, 2.5vw, 48px) 64px; }
-.build-card { display: grid; grid-template-columns: 2fr 3fr; background: var(--primary); border: 4px solid var(--bg-dark); box-shadow: 16px 16px 0 var(--bg-dark); margin-right: 16px; color: var(--text-dark); }
-.build-photo { position: relative; min-height: 340px; border-right: 4px solid var(--bg-dark); }
-.build-photo img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 30%; }
-.build-photo .build-logo { position: absolute; left: 0; bottom: 0; width: 160px; padding: 12px 14px; background: var(--bg-dark); }
-.build-text { display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(20px, 4vw, 64px); }
-.build-label { font-family: var(--font-heading); font-weight: 800; font-size: .85rem; letter-spacing: .1em; }
-.build-text h2 { font-family: var(--font-heading); font-weight: 900; font-size: clamp(1.8rem, 3.2vw, 3rem); line-height: 1.1; text-transform: uppercase; margin: 10px 0 16px; }
-.build-text p:not(.build-label) { line-height: 1.7; font-weight: 500; }
-.build-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.build-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: .95rem 1.1rem; border: 2px solid var(--bg-dark); background: var(--bg-dark); color: #fff; font-family: var(--font-heading); font-weight: 800; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast); }
-.build-btn:hover { background: #fff; color: var(--text-dark); transform: translateY(-2px); }
+/* ---- Get in touch banner, blue as in the client's sample ---- */
+.build-section { --navy: #04193a; --blue: #0b6bd8; --cyan: #19dcf5; --slant: 90px; background: #fff; padding: 24px clamp(16px, 2.5vw, 48px) 56px; }
+.build-card { display: grid; grid-template-columns: 2fr 3fr; background: var(--navy); color: #fff; border-radius: 18px; overflow: hidden; }
+.build-photo { position: relative; min-height: 300px; background: var(--blue); clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+.build-photo img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(0 0, calc(100% - 28px) 0, calc(100% - var(--slant) - 28px) 100%, 0 100%); }
+.build-photo .build-logo { position: absolute; left: 20px; bottom: 20px; width: 150px; padding: 12px 14px; border-radius: 12px; background: rgba(4, 25, 58, .88); }
+.build-text { display: flex; flex-direction: column; justify-content: center; padding: 40px clamp(20px, 3.5vw, 56px); }
+.build-label { display: flex; align-items: center; gap: 14px; color: var(--cyan); font-weight: 700; letter-spacing: 1px; font-size: .9rem; }
+.build-label::after { content: ''; width: 110px; height: 2px; background: var(--cyan); opacity: .6; }
+.build-text h2 { font-family: var(--font-heading); font-size: clamp(1.6rem, 2.8vw, 2.7rem); line-height: 1.15; margin: 10px 0 14px; color: #fff; }
+.build-text p:not(.build-label) { color: #dbe4f3; line-height: 1.7; }
+.build-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.build-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border: 1.5px solid rgba(255, 255, 255, .75); border-radius: 10px; color: #fff; font-weight: 600; text-decoration: none; transition: background var(--transition-fast), color var(--transition-fast); }
+.build-btn:hover { background: #fff; color: var(--navy); }
+.build-btn.build-call { background: var(--cyan); border-color: var(--cyan); color: var(--navy); }
+.build-btn.build-call:hover { background: #fff; border-color: #fff; }
 @media (max-width: 800px) {
-    .build-section { padding-bottom: 44px; }
-    .build-card { grid-template-columns: 1fr; box-shadow: 8px 8px 0 var(--bg-dark); margin-right: 8px; }
-    .build-photo { min-height: 200px; border-right: 0; border-bottom: 4px solid var(--bg-dark); }
-    .build-photo .build-logo { width: 115px; padding: 8px 10px; }
+    .build-section { padding-bottom: 36px; }
+    .build-card { grid-template-columns: 1fr; }
+    .build-photo { min-height: 190px; --slant: 0px; clip-path: none; }
+    .build-photo img:first-child { clip-path: none; }
+    .build-photo .build-logo { width: 110px; left: 12px; bottom: 12px; padding: 8px 10px; }
     .build-text { padding: 26px 20px; }
+    .build-label::after { width: 60px; }
     .build-actions { flex-direction: column; gap: 10px; margin-top: 20px; }
+    .build-btn { padding: 12px 16px; font-size: .9rem; }
+}
+/* Banner in our yellow and black: the photo melts into the dark side, with a warm gradient and a soft slanted light. */
+.build-section { --navy: #0b0b0b; --cyan: var(--primary); }
+.build-card { position: relative; isolation: isolate; min-height: 340px; background: #0b0b0b; }
+.build-photo { position: absolute; z-index: -2; top: 0; bottom: 0; left: 0; width: 62%; min-height: 0; background: none; clip-path: none; }
+.build-photo img:first-child { clip-path: none; filter: sepia(.35) saturate(1.25); -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent); mask-image: linear-gradient(90deg, #000 45%, transparent); }
+.build-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 11, 11, .75), transparent 50%), linear-gradient(105deg, rgba(255, 199, 0, .30), transparent 55%); }
+.build-card::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(108deg, transparent 30%, rgba(255, 199, 0, .38) 39%, rgba(255, 199, 0, .08) 45%, transparent 52%), radial-gradient(ellipse 45% 90% at 100% 0, rgba(255, 199, 0, .16), transparent 70%); }
+.build-photo .build-logo { z-index: 1; left: 28px; bottom: 22px; width: 160px; padding: 0; background: none; border-radius: 0; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .9)); }
+.build-text { grid-column: 2; }
+.build-text p:not(.build-label) { color: #e2e2e2; }
+@media (max-width: 800px) {
+    .build-card { min-height: 0; }
+    .build-photo { position: relative; width: 100%; height: 230px; }
+    .build-photo img:first-child { -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+    .build-card::after { background: radial-gradient(ellipse 100% 40% at 100% 45%, rgba(255, 199, 0, .18), transparent 70%); }
+    .build-photo .build-logo { left: 16px; bottom: 12px; width: 120px; }
+    .build-text { grid-column: 1; padding-top: 8px; }
+}
+/* Banner in the logo's blue with yellow; the photo stays narrow and ends before the text. */
+.build-section { --navy: #0a1f4d; }
+.build-card { background: #0a1f4d; min-height: 300px; }
+.build-photo { width: 38%; }
+.build-photo img:first-child { filter: none; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
+.build-photo::after { background: linear-gradient(0deg, rgba(10, 31, 77, .85), transparent 55%), linear-gradient(90deg, transparent 50%, rgba(10, 31, 77, .55)); }
+.build-card::after { background: radial-gradient(ellipse 40% 90% at 100% 0, rgba(46, 110, 220, .45), transparent 70%); }
+.build-photo .build-logo { left: 22px; bottom: 18px; width: 140px; }
+@media (max-width: 800px) {
+    .build-card { min-height: 0; }
+    .build-photo { width: 100%; height: 170px; }
+    .build-photo img:first-child { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .build-photo::after { background: linear-gradient(0deg, rgba(10, 31, 77, .85), transparent 60%); }
+    .build-photo .build-logo { width: 105px; left: 16px; bottom: 10px; }
+}
+/* Banner, refined: midnight navy, gold details, lighter type and a calm blueprint grid. */
+.build-section { --navy: #07142f; padding-top: 40px; padding-bottom: 64px; }
+.build-card { min-height: 360px; background: linear-gradient(120deg, #07142f 45%, #0d2150); border-radius: 20px; box-shadow: 0 30px 60px -28px rgba(7, 20, 47, .65); }
+.build-card::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 40%; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
+.build-card::after { background: radial-gradient(ellipse 35% 80% at 100% 100%, rgba(255, 199, 0, .12), transparent 70%); }
+.build-photo { width: 46%; }
+.build-photo img:first-child { object-position: 35% 30%; -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent); mask-image: linear-gradient(90deg, #000 50%, transparent); }
+.build-photo::after { background: linear-gradient(0deg, rgba(7, 20, 47, .7), transparent 40%); }
+.build-text { padding: 52px clamp(20px, 4vw, 64px); }
+.build-label { font-size: .75rem; letter-spacing: 4px; }
+.build-label::after { width: 56px; height: 1px; opacity: 1; }
+.build-text h2 { text-transform: none; font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2.5rem); margin: 14px 0; }
+.build-text p:not(.build-label) { color: #b9c4da; font-weight: 300; }
+.build-actions { margin-top: 30px; }
+.build-btn { border-width: 1px; border-color: rgba(255, 255, 255, .3); border-radius: 50px; padding: 14px 26px; font-size: .9rem; }
+.build-btn.build-call { background: linear-gradient(135deg, #ffd84d, #f0a800); border-color: transparent; box-shadow: 0 10px 24px -10px rgba(255, 190, 0, .7); }
+@media (max-width: 800px) {
+    .build-card { min-height: 0; }
+    .build-card::before { display: none; }
+    .build-photo { width: 100%; height: 210px; }
+    .build-photo img:first-child { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    .build-text { padding: 8px 20px 26px; }
+    .build-actions { margin-top: 20px; }
 }
 
 /* Brands heading in the same style as "Product Categories": big, left, short yellow bar. */
@@ -2463,3 +2526,6 @@ html::-webkit-scrollbar { display: none; }
     .about-section .about-screen .about-goals.shaped .goal-photo::before { content: ''; position: absolute; inset: 0; background: var(--logo-blue); clip-path: var(--shape); }
     .about-section .about-screen .about-goals.shaped .goal-photo img { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); clip-path: var(--inner); }
 }
+/* Get in touch keeps its pill buttons and 20px corners. */
+.build-section .build-card { border-radius: 20px; }
+.build-section .build-btn { border-radius: 50px; }
