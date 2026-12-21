@@ -276,6 +276,12 @@ a {
     background-repeat: no-repeat;
 }
 
+/* Reuse the full-size slide on the home page. Other pages use the smaller footer image. */
+.hero-slide[data-slide="3"],
+.home-page .main-footer::after {
+    background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80');
+}
+
 .hero-slide.active {
     opacity: 1;
     visibility: visible;
@@ -454,17 +460,6 @@ a {
     padding: 8rem 0;
 }
 
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 5rem;
-    align-items: start;
-}
-
-.about-left {
-    position: static;
-}
-
 .about-title {
     font-size: 4.5rem;
     color: var(--text-dark);
@@ -481,106 +476,6 @@ a {
     width: 120px;
     height: 8px;
     background-color: var(--primary);
-}
-
-.about-right {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-}
-
-.about-block h3.about-sub {
-    font-size: 2rem;
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-    position: relative;
-    display: inline-block;
-}
-
-.about-block p {
-    color: #CCCCCC;
-    font-size: 1.1rem;
-    line-height: 1.7;
-    font-weight: 300;
-}
-
-/* --------------------------------------------------------------------------
-   5b. Partners Section (Matching User Screenshot Layout)
-   -------------------------------------------------------------------------- */
-.partners-section {
-    background-color: #F5F5F5;
-    padding: 7rem 0 8rem 0;
-    border-top: 2px solid #EAEAEA;
-}
-
-.partners-intro {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    max-width: 650px;
-    margin-bottom: 4rem;
-    line-height: 1.7;
-}
-
-.partners-logo-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem 2rem;
-}
-
-.partner-logo-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.2rem;
-    cursor: pointer;
-    transition: transform var(--transition-fast);
-}
-
-.partner-logo-wrap {
-    width: 100%;
-    height: 180px;
-    border: 2px solid #E8E8E8;
-    background-color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    transition: all 0.2s ease;
-    box-shadow: none;
-    position: relative;
-}
-
-.grohe-card {
-    background-color: #003366 !important;
-    border-color: #003366 !important;
-}
-
-.partner-logo-card:hover .partner-logo-wrap {
-    border: 2px solid #000000 !important;
-    box-shadow: 4px 4px 0px var(--primary) !important;
-    transform: translateY(-2px);
-}
-
-.partner-logo-img {
-    max-width: 85%;
-    max-height: 85%;
-    object-fit: contain;
-    transition: transform var(--transition-fast);
-}
-
-.partner-card-label {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #555555;
-    text-align: center;
-    transition: color var(--transition-fast);
-}
-
-.partner-logo-card:hover .partner-card-label {
-    color: var(--text-dark);
 }
 
 /* --------------------------------------------------------------------------
@@ -714,52 +609,6 @@ a {
     flex-direction: column;
 }
 
-/* Icon-based product card container */
-.product-icon-container {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border: 2px solid var(--bg-dark);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--bg-light);
-    overflow: hidden;
-    transition: border-color var(--transition-fast), background-color var(--transition-smooth);
-    position: relative;
-}
-
-.product-icon-container::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--primary);
-    opacity: 0;
-    transition: opacity var(--transition-smooth);
-}
-
-.product-card:hover .product-icon-container {
-    border-color: var(--primary);
-    background-color: #fff6ee;
-}
-
-.product-card:hover .product-icon-container::after {
-    opacity: 0.06;
-}
-
-.product-icon {
-    font-size: 3.5rem;
-    color: var(--bg-dark);
-    transition: color var(--transition-smooth), transform var(--transition-smooth);
-    position: relative;
-    z-index: 1;
-}
-
-.product-card:hover .product-icon {
-    color: var(--primary);
-    transform: scale(1.15);
-}
-
-/* Keep old image-container rules for backward compat */
 .product-image-container {
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -876,30 +725,6 @@ a {
     color: var(--text-dark);
 }
 
-.contact-phone-block {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    margin-bottom: 2.5rem;
-    background-color: var(--bg-dark);
-    color: var(--text-light);
-    padding: 1.2rem 2.2rem;
-    border: 2px solid var(--bg-dark);
-    box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.15);
-}
-
-.phone-icon {
-    font-size: 1.5rem;
-    color: var(--primary);
-}
-
-.phone-number {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 1.35rem;
-    letter-spacing: 0.05em;
-}
-
 .contact-btns-container {
     display: flex;
     flex-direction: column;
@@ -961,13 +786,6 @@ a {
     border-top: 4px solid var(--bg-dark);
 }
 
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr 1fr;
-    gap: 4rem;
-    align-items: start;
-}
-
 .footer-col {
     display: flex;
     flex-direction: column;
@@ -986,45 +804,6 @@ a {
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 2rem;
-}
-
-.copyright {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    line-height: 1.5;
-}
-
-.developer-credit {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    margin-top: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-.developer-link {
-    color: var(--text-dark);
-    font-weight: 800;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    transition: color var(--transition-fast);
-}
-
-.developer-link:hover {
-    color: #E1306C;
-}
-
-.developer-insta-icon {
-    font-size: 1.05rem;
-    color: #E1306C;
-    transition: transform var(--transition-fast);
-}
-
-.developer-link:hover .developer-insta-icon {
-    transform: scale(1.2);
 }
 
 .footer-col-title {
@@ -1046,245 +825,6 @@ a {
     width: 40px;
     height: 3px;
     background-color: var(--primary);
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    list-style: none;
-    gap: 1.2rem;
-}
-
-.footer-links a {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    color: var(--text-dark);
-    text-transform: uppercase;
-}
-
-.footer-links a:hover {
-    color: var(--primary);
-    transform: translateX(5px);
-}
-
-.footer-contact-details {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    font-size: 0.95rem;
-    color: #333333;
-    line-height: 1.5;
-}
-
-.footer-contact-details strong {
-    color: var(--text-dark);
-}
-
-.footer-phone {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.15rem;
-    color: var(--primary) !important;
-    margin-top: 0.5rem;
-}
-
-.footer-phone i {
-    margin-right: 0.5rem;
-}
-
-.footer-map a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-dark);
-    font-weight: 600;
-    border-bottom: 1px dashed var(--text-dark);
-    padding-bottom: 0.2rem;
-    margin-top: 0.5rem;
-}
-
-.footer-map a:hover {
-    color: var(--primary);
-    border-color: var(--primary);
-}
-
-.footer-instagram a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-dark);
-    font-weight: 600;
-    border-bottom: 1px dashed var(--text-dark);
-    padding-bottom: 0.2rem;
-    margin-top: 0.5rem;
-}
-
-.footer-instagram a:hover {
-    color: #E1306C; /* Instagram signature pink/red color for hover */
-    border-color: #E1306C;
-}
-
-.copyright {
-    font-size: 0.8rem;
-    color: #444444;
-    margin-top: auto;
-}
-
-/* --------------------------------------------------------------------------
-   9b. Brand Partnerships Showcase Section
-   -------------------------------------------------------------------------- */
-.partners-section {
-    background-color: var(--bg-gray);
-    padding: 6rem 0;
-    border-top: 2px solid #EAEAEA;
-    border-bottom: 2px solid #EAEAEA;
-}
-
-.partners-container {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-}
-
-.primary-partners-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-}
-
-.partner-card {
-    background-color: var(--bg-light);
-    border: 3px solid var(--bg-dark);
-    box-shadow: 8px 8px 0px var(--bg-dark);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    transition: all var(--transition-smooth);
-    position: relative;
-    cursor: pointer;
-}
-
-.primary-card {
-    padding: 3rem 2rem;
-    min-height: 180px;
-}
-
-.primary-card .partner-name {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 3rem;
-    letter-spacing: -0.02em;
-    color: var(--text-dark);
-    line-height: 1.1;
-    transition: color var(--transition-smooth), transform var(--transition-smooth);
-}
-
-.primary-card .partner-sub {
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    margin-top: 0.5rem;
-    transition: color var(--transition-smooth);
-}
-
-.partner-badge {
-    position: absolute;
-    top: -12px;
-    left: 30px;
-    background-color: var(--bg-dark);
-    color: var(--primary);
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    padding: 0.3rem 0.8rem;
-    border: 2px solid var(--bg-dark);
-    transition: all var(--transition-smooth);
-}
-
-.primary-card:hover {
-    background-color: var(--bg-dark);
-    transform: translate(-4px, -4px);
-}
-
-.primary-card:hover .partner-name {
-    color: var(--text-light);
-    transform: scale(1.05);
-}
-
-.primary-card:hover .partner-sub {
-    color: var(--primary);
-}
-
-.primary-card:hover .partner-badge {
-    background-color: var(--primary);
-    color: var(--bg-dark);
-}
-
-/* Specific Corporate Hover themes for Strategic Partners (Makita Red & Bosch Red) */
-.primary-card:first-child:hover {
-    box-shadow: 12px 12px 0px #CC0000;
-    border-color: #CC0000;
-}
-.primary-card:first-child:hover .partner-badge {
-    background-color: #CC0000;
-    border-color: #CC0000;
-    color: var(--text-light);
-}
-.primary-card:first-child:hover .partner-sub {
-    color: #FF6666;
-}
-
-.primary-card:nth-child(2):hover {
-    box-shadow: 12px 12px 0px #E2001A;
-    border-color: #E2001A;
-}
-.primary-card:nth-child(2):hover .partner-badge {
-    background-color: #E2001A;
-    border-color: #E2001A;
-    color: var(--text-light);
-}
-.primary-card:nth-child(2):hover .partner-sub {
-    color: #FF5555;
-}
-
-.associated-partners-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.5rem;
-}
-
-.associated-card {
-    padding: 2rem 1rem;
-    min-height: 100px;
-}
-
-.associated-card .partner-name {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.2rem;
-    letter-spacing: 0.05em;
-    color: #777777;
-    transition: color var(--transition-smooth), transform var(--transition-smooth);
-}
-
-.associated-card:hover {
-    background-color: var(--bg-dark);
-    border-color: var(--primary);
-    transform: translate(-3px, -3px);
-    box-shadow: 8px 8px 0px var(--primary);
-}
-
-.associated-card:hover .partner-name {
-    color: var(--text-light);
-    transform: scale(1.08);
 }
 
 /* --------------------------------------------------------------------------
@@ -1395,23 +935,6 @@ a {
     width: 100%;
 }
 
-/* Form success details */
-.form-success-message {
-    text-align: center;
-    padding: 2rem 0;
-}
-
-.success-icon {
-    font-size: 4rem;
-    color: #4CAF50;
-    margin-bottom: 1.5rem;
-}
-
-.form-success-message h3 {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-}
-
 /* Product Detail Modal Specifics */
 .product-modal-content {
     max-width: 900px;
@@ -1470,36 +993,6 @@ a {
     margin-bottom: 2rem;
 }
 
-.specs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    border-top: 2px solid #EAEAEA;
-    border-bottom: 2px solid #EAEAEA;
-    padding: 1.5rem 0;
-    margin-bottom: 2.5rem;
-}
-
-.spec-item {
-    display: flex;
-    flex-direction: column;
-}
-
-.spec-label {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-bottom: 0.25rem;
-    letter-spacing: 0.05em;
-}
-
-.spec-value {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 1.1rem;
-}
-
 #inquireBtn {
     margin-top: auto;
     width: 100%;
@@ -1548,22 +1041,9 @@ html, body {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
     }
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
-    .about-left {
-        position: relative;
-        top: 0;
-    }
     .contact-grid {
         grid-template-columns: 1fr;
         gap: 3rem;
-    }
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-        text-align: center;
     }
     .footer-logo-img {
         align-self: center;
@@ -1571,9 +1051,6 @@ html, body {
     .footer-col-title::after {
         left: 50%;
         transform: translateX(-50%);
-    }
-    .developer-credit {
-        justify-content: center;
     }
 }
 
@@ -1678,34 +1155,6 @@ html, body {
         display: none;
     }
     
-    /* Category Filter Tabs Scrollable */
-    .filter-tabs {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 0.8rem;
-        gap: 0.6rem;
-        justify-content: flex-start;
-    }
-    
-    .filter-btn {
-        flex-shrink: 0;
-        white-space: nowrap;
-        padding: 0.6rem 1.2rem;
-        font-size: 0.8rem;
-    }
-
-    /* Partners Logo Grid */
-    .partners-logo-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem;
-    }
-
-    .partner-logo-wrap {
-        height: 140px;
-    }
-
     /* Reviews Grid */
     .reviews-grid {
         grid-template-columns: 1fr;
@@ -1761,15 +1210,6 @@ html, body {
         gap: 1.5rem;
     }
     
-    .partners-logo-grid {
-        grid-template-columns: 1fr;
-        gap: 1.2rem;
-    }
-    
-    .partner-logo-wrap {
-        height: 150px;
-    }
-    
     .contact-form-wrapper {
         padding: 1.8rem 1.2rem;
     }
@@ -1781,151 +1221,7 @@ html, body {
     }
 }
 
-/* --------------------------------------------------------------------------
-   11. WhatsApp Animated Hero Card & Buttons (No Phone Numbers)
-   -------------------------------------------------------------------------- */
-.whatsapp-card-animated {
-    display: block;
-    width: 100%;
-    margin-bottom: 2.5rem;
-    text-decoration: none;
-    background: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
-    border: 3px solid var(--bg-dark);
-    padding: 1.4rem 2rem;
-    box-shadow: 8px 8px 0px var(--bg-dark);
-    transition: all var(--transition-smooth);
-    position: relative;
-    overflow: hidden;
-}
-
-.whatsapp-card-animated:hover {
-    transform: translateY(-4px);
-    box-shadow: 12px 12px 0px var(--bg-dark);
-    background: linear-gradient(135deg, #0f7569 0%, #20ba5a 100%);
-}
-
-.whatsapp-card-inner {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    color: #FFFFFF;
-}
-
-.whatsapp-icon-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 54px;
-    height: 54px;
-    background-color: #FFFFFF;
-    border-radius: 50%;
-    color: #25D366;
-    flex-shrink: 0;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.whatsapp-hero-icon {
-    font-size: 2.3rem;
-    animation: icon-bounce 2.5s infinite ease-in-out;
-}
-
-@keyframes icon-bounce {
-    0%, 100% {
-        transform: scale(1) rotate(0deg);
-    }
-    50% {
-        transform: scale(1.15) rotate(8deg);
-    }
-}
-
-.whatsapp-sonar-wave {
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.7);
-    animation: sonar-ring 2s infinite ease-out;
-}
-
-@keyframes sonar-ring {
-    0% {
-        transform: scale(0.9);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1.6);
-        opacity: 0;
-    }
-}
-
-.whatsapp-card-text {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.whatsapp-card-title {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 1.3rem;
-    letter-spacing: 0.05em;
-    color: #FFFFFF;
-    line-height: 1.2;
-}
-
-.whatsapp-card-sub {
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 500;
-    margin-top: 0.2rem;
-}
-
-.whatsapp-arrow-icon {
-    font-size: 1.4rem;
-    color: #FFFFFF;
-    transition: transform var(--transition-fast);
-}
-
-.whatsapp-card-animated:hover .whatsapp-arrow-icon {
-    transform: translateX(8px);
-}
-
-/* Footer WhatsApp Animated Button */
-.footer-whatsapp-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    background-color: #25D366;
-    color: #FFFFFF !important;
-    padding: 0.8rem 1.6rem;
-    border-radius: 4px;
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: 0.9rem;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    border: 2px solid var(--bg-dark);
-    box-shadow: 4px 4px 0px var(--bg-dark);
-    transition: all var(--transition-smooth);
-    margin-top: 0.5rem;
-}
-
-.footer-wa-icon {
-    font-size: 1.4rem;
-    animation: icon-bounce 2.5s infinite ease-in-out;
-}
-
-.footer-whatsapp-btn:hover {
-    background-color: #128C7E;
-    transform: translateY(-2px);
-    box-shadow: 6px 6px 0px var(--primary);
-}
-
 .form-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.form-error { border: 2px solid #c62828; color: #c62828; padding: 12px 14px; font-size: .95rem; }
-.form-error[hidden] { display: none; }
-.form-error a { color: inherit; font-weight: 600; text-decoration: underline; }
 
 @media (min-width: 769px) and (max-width: 960px) {
     .main-header .nav-links { gap: 1rem; }
@@ -1952,7 +1248,7 @@ html, body {
 .phone-row select { width: 38%; }
 .phone-row input { width: 0; }
 @media (max-width: 768px) {
-    .contact-grid, .contact-grid > *, .contact-form-column, .contact-form, .contact-form .form-group { min-width: 0; max-width: 100%; }
+    .contact-grid, .contact-grid > *, .contact-form, .contact-form .form-group { min-width: 0; max-width: 100%; }
 }
 
 .phone-row select { appearance: none; -webkit-appearance: none; padding: 0 40px 0 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; }
@@ -1990,7 +1286,7 @@ html, body {
 .goal-card > i { flex: 0 0 auto; font-size: 2.6rem; color: #000; }
 .goal-card h3 { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; }
 .goal-card p { font-size: .95rem; line-height: 1.75; color: #333; }
-.goal-mission, .goal-card:first-child { background: #fde5d0; margin-right: 20px; }
+.goal-card:first-child { background: #fde5d0; margin-right: 20px; }
 .goal-card.goal-vision { position: relative; z-index: 1; background: #0b0b0b; margin-right: -48px; padding-right: 76px; border-radius: 18px 0 0 18px; clip-path: polygon(0 0, 100% 0, calc(100% - 48px) 100%, 0 100%); }
 .goal-vision > i, .goal-vision h3 { color: var(--primary); }
 .goal-card.goal-vision p { color: #d6d6d6; }

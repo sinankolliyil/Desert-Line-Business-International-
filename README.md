@@ -17,12 +17,12 @@ Enquiry forms open the visitor's mail app or WhatsApp with the message already w
 
 ## Host on Vercel
 1. Import the GitHub repo in Vercel. Keep **Root Directory** as the top folder and the preset **Other**.
-2. Add your domain in Vercel, then add the environment variable `SITE_URL` (for example `https://yourdomain.com`) and redeploy.
-3. Submit `https://yourdomain.com/sitemap.xml` in Google Search Console.
+2. Set `desertlineoman.com` as the production domain in Vercel and redirect `www.desertlineoman.com` to it. Production uses the bare domain in `site.mjs`. Remove any placeholder `SITE_URL` or set it to `https://desertlineoman.com`, then redeploy.
+3. Verify the URLs in `https://desertlineoman.com/sitemap.xml` and submit that sitemap in Google Search Console.
 
 Press **Publish** in the Studio and the change shows on the site in about a minute. No webhook or redeploy is needed.
 
-`yourdomain.com/admin` redirects to the Studio. The address is set in `vercel.json`; change it if the published Studio gets a different name.
+`desertlineoman.com/admin` redirects to the Studio. The address is set in `vercel.json`; change it if the published Studio gets a different name.
 
 ## Preview on your computer
 ```powershell

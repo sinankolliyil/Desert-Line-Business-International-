@@ -198,86 +198,62 @@ document.addEventListener('DOMContentLoaded', () => {
         'plumbing': {
             title: 'PLUMBING PIPES & FITTINGS',
             image: './assets/images/plumbing-supplies.webp',
-            desc: 'High-quality, durable pipes, valves, and fittings for residential, commercial, and industrial plumbing systems. Our range includes CPVC, PPR, GI, and stainless steel solutions built for long-term reliability.',
-            spec1Label: 'MATERIAL', spec1Val: 'CPVC / PPR / GI',
-            spec2Label: 'APPLICATION', spec2Val: 'Multi-Sector'
+            desc: 'High-quality, durable pipes, valves, and fittings for residential, commercial, and industrial plumbing systems. Our range includes CPVC, PPR, GI, and stainless steel solutions built for long-term reliability.'
         },
         'sanitary': {
             title: 'SANITARY WARE & BATHROOM ACCESSORIES',
             image: './assets/images/sanitary-ware.webp',
-            desc: 'Modern, reliable sanitary fixtures, faucets, and premium bathroom accessories. Engineered for durability and aesthetic appeal in both residential and commercial environments.',
-            spec1Label: 'FINISH', spec1Val: 'Chrome / Matte',
-            spec2Label: 'STANDARD', spec2Val: 'ISO Certified'
+            desc: 'Modern, reliable sanitary fixtures, faucets, and premium bathroom accessories. Engineered for durability and aesthetic appeal in both residential and commercial environments.'
         },
         'electrical': {
             title: 'ELECTRICAL SUPPLIES & ACCESSORIES',
             image: './assets/images/electrical-supplies.webp',
-            desc: 'Comprehensive electrical solutions including cables, switches, conduits, and power distribution accessories. Suitable for light and heavy-duty industrial and commercial installations.',
-            spec1Label: 'VOLTAGE', spec1Val: 'Up to 33kV',
-            spec2Label: 'STANDARD', spec2Val: 'IEC / BS Certified'
+            desc: 'Comprehensive electrical solutions including cables, switches, conduits, and power distribution accessories. Suitable for light and heavy-duty industrial and commercial installations.'
         },
         'hardware': {
             title: 'HARDWARE & FASTENERS',
             image: './assets/images/building-hardware.webp',
-            desc: 'A wide range of industrial-grade nuts, bolts, screws, anchors, and general hardware essentials. Available in carbon steel, stainless steel, and galvanised finishes for every application.',
-            spec1Label: 'MATERIAL', spec1Val: 'Carbon / SS / GI',
-            spec2Label: 'GRADE', spec2Val: 'Grade 4.6–12.9'
+            desc: 'A wide range of industrial-grade nuts, bolts, screws, anchors, and general hardware essentials. Available in carbon steel, stainless steel, and galvanised finishes for every application.'
         },
         'power-tools': {
             title: 'POWER TOOLS & HAND TOOLS',
             image: './assets/images/power-tools.webp',
-            desc: 'Professional-grade manual and powered tools engineered for precision, durability, and performance. Includes drills, grinders, hammers, spanners, and complete tool sets.',
-            spec1Label: 'POWER', spec1Val: 'Corded / Cordless',
-            spec2Label: 'MOTOR', spec2Val: 'Brushless Available'
+            desc: 'Professional-grade manual and powered tools engineered for precision, durability, and performance. Includes drills, grinders, hammers, spanners, and complete tool sets.'
         },
         'paints': {
             title: 'PAINTS & PAINTING ACCESSORIES',
             image: './assets/images/paints-and-coatings.webp',
-            desc: 'Premium interior/exterior paints, protective coatings, and high-quality painting tools. Our range covers epoxy coatings, anti-rust primers, and decorative emulsions.',
-            spec1Label: 'TYPE', spec1Val: 'Water / Oil-Based',
-            spec2Label: 'COVERAGE', spec2Val: 'Up to 12 m²/L'
+            desc: 'Premium interior/exterior paints, protective coatings, and high-quality painting tools. Our range covers epoxy coatings, anti-rust primers, and decorative emulsions.'
         },
         'chemicals': {
             title: 'CONSTRUCTION CHEMICALS',
             image: './assets/images/construction-chemicals.webp',
-            desc: 'Advanced sealing, bonding, and waterproofing compounds to ensure structural longevity. Includes adhesives, sealants, grouts, curing agents, and membrane systems.',
-            spec1Label: 'TYPE', spec1Val: 'Adhesive / Sealant',
-            spec2Label: 'STANDARD', spec2Val: 'ASTM / EN Certified'
+            desc: 'Advanced sealing, bonding, and waterproofing compounds to ensure structural longevity. Includes adhesives, sealants, grouts, curing agents, and membrane systems.'
         },
         'safety': {
             title: 'SAFETY EQUIPMENT & PPE',
             image: './assets/images/safety-equipment.webp',
-            desc: 'Certified personal protective equipment (PPE), safety gear, and fire protection solutions. Covers helmets, gloves, harnesses, fire extinguishers, and detection systems.',
-            spec1Label: 'CERTIFICATION', spec1Val: 'CE / ANSI / NFPA',
-            spec2Label: 'APPLICATION', spec2Val: 'Industrial / Site'
+            desc: 'Certified personal protective equipment (PPE), safety gear, and fire protection solutions. Covers helmets, gloves, harnesses, fire extinguishers, and detection systems.'
         },
         'welding': {
             title: 'WELDING EQUIPMENT & CONSUMABLES',
             image: './assets/images/welding-equipment.webp',
-            desc: 'Heavy-duty welding machines, electrodes, wires, and essential welding accessories. Suitable for MIG, TIG, ARC, and plasma cutting applications across all material types.',
-            spec1Label: 'PROCESS', spec1Val: 'MIG / TIG / ARC',
-            spec2Label: 'DUTY CYCLE', spec2Val: 'Up to 100%'
+            desc: 'Heavy-duty welding machines, electrodes, wires, and essential welding accessories. Suitable for MIG, TIG, ARC, and plasma cutting applications across all material types.'
         },
         'oil-gas': {
             title: 'OIL & GAS FITTINGS & INDUSTRIAL VALVES',
             image: './assets/images/oil-and-gas-supplies.webp',
-            desc: 'High-pressure industrial valves, flanges, and specialized fittings certified for oil and gas applications. Includes ball valves, gate valves, check valves, and API-rated components.',
-            spec1Label: 'RATING', spec1Val: 'Up to ANSI 2500#',
-            spec2Label: 'STANDARD', spec2Val: 'API 6D / ASME'
+            desc: 'High-pressure industrial valves, flanges, and specialized fittings certified for oil and gas applications. Includes ball valves, gate valves, check valves, and API-rated components.'
         },
         'gypsum': {
             title: 'GYPSUM BOARDS & CEILING SYSTEMS',
             image: './assets/images/gypsum-products.webp',
-            desc: 'Premium gypsum panels, framing profiles, and modern suspended ceiling system components. Available in standard, moisture-resistant, and fire-rated configurations.',
-            spec1Label: 'TYPE', spec1Val: 'Standard / FR / MR',
-            spec2Label: 'THICKNESS', spec2Val: '9.5mm – 15mm'
+            desc: 'Premium gypsum panels, framing profiles, and modern suspended ceiling system components. Available in standard, moisture-resistant, and fire-rated configurations.'
         },
         'casters': {
             title: 'HEAVY-DUTY CASTER WHEELS',
             image: './assets/images/casters-and-wheels.webp',
-            desc: 'Industrial-grade caster wheels designed for smooth mobility and high load-bearing capacities. Available in fixed, swivel, and brake configurations with polyurethane and rubber options.',
-            spec1Label: 'LOAD CAPACITY', spec1Val: 'Up to 2,000 kg',
-            spec2Label: 'WHEEL TYPE', spec2Val: 'PU / Rubber / Nylon'
+            desc: 'Industrial-grade caster wheels designed for smooth mobility and high load-bearing capacities. Available in fixed, swivel, and brake configurations with polyurethane and rubber options.'
         }
     };
 
@@ -290,8 +266,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const detailImg = document.getElementById('detailImg');
     const detailTitle = document.getElementById('productModalTitle');
     const detailDesc = document.getElementById('detailDesc');
-    const specVoltage = document.getElementById('specVoltage');
-    const specMotor = document.getElementById('specMotor');
     const inquireBtn = document.getElementById('inquireBtn');
 
     function openModal(modal) {
@@ -316,16 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 detailImg.alt = data.title;
                 detailTitle.textContent = data.title;
                 detailDesc.textContent = data.desc;
-                
-                // Dynamically update spec labels and values
-                if (specVoltage && specVoltage.previousElementSibling) {
-                    specVoltage.previousElementSibling.textContent = data.spec1Label;
-                    specVoltage.textContent = data.spec1Val;
-                }
-                if (specMotor && specMotor.previousElementSibling) {
-                    specMotor.previousElementSibling.textContent = data.spec2Label;
-                    specMotor.textContent = data.spec2Val;
-                }
 
                 // Adjust inquiry button action
                 inquireBtn.onclick = () => {
@@ -343,36 +307,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Contact Modal & Submission Handler
     // ==========================================================================
     const contactModal = document.getElementById('contactModal');
-    const openContactButtons = document.querySelectorAll('.open-contact-modal');
-    const contactForm = document.getElementById('contactForm');
-    const formSuccessMessage = contactForm.parentElement.querySelector('.form-success-message');
     const messageField = document.getElementById('message');
 
-    function openContactModalWithSubject(subjectText = '') {
-        if (subjectText) {
-            messageField.value = `${subjectText}\n\n`;
-        } else {
-            messageField.value = '';
-        }
-        
-        // Ensure form is visible and success is hidden
-        contactForm.style.display = 'flex';
-        formSuccessMessage.style.display = 'none';
-        
+    function openContactModalWithSubject(subjectText) {
+        messageField.value = subjectText + '\n\n';
         openModal(contactModal);
-        // Focus first field
         setTimeout(() => document.getElementById('name').focus(), 100);
     }
-
-    // Opening triggers
-    openContactButtons.forEach(btn => {
-        // Prevent click events if triggered by inquireBtn (handled customly)
-        if (btn.id !== 'inquireBtn') {
-            btn.addEventListener('click', () => {
-                openContactModalWithSubject();
-            });
-        }
-    });
 
     // Close buttons handlers (applies to both modals)
     document.querySelectorAll('.close-modal').forEach(btn => {
@@ -397,41 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (activeModal) closeModal(activeModal);
         }
     });
-
-
-    // ==========================================================================
-    // 6. Executive Partner Category Filtering
-    // ==========================================================================
-    const partnerTabs = document.querySelectorAll('.partner-tab');
-    const partnerCards = document.querySelectorAll('.partner-pro-card');
-
-    if (partnerTabs.length > 0 && partnerCards.length > 0) {
-        partnerTabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const filter = tab.getAttribute('data-filter');
-
-                partnerTabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-
-                partnerCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filter === 'all' || category === filter) {
-                        card.style.display = 'flex';
-                        setTimeout(() => {
-                            card.style.opacity = '1';
-                            card.style.transform = 'translateY(0)';
-                        }, 50);
-                    } else {
-                        card.style.opacity = '0';
-                        card.style.transform = 'translateY(20px)';
-                        setTimeout(() => {
-                            card.style.display = 'none';
-                        }, 300);
-                    }
-                });
-            });
-        });
-    }
 });
 
 // Slanted Mission-row boxes: clip-path with real arcs, redrawn when the boxes change size.

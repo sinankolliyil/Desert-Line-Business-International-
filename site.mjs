@@ -7,7 +7,11 @@ const env = process.env;
 // The Project ID is public, so the live site needs no setting for it.
 const projectId = env.SANITY_PROJECT_ID || (env.VERCEL ? 'rbp0jlmu' : undefined);
 const dataset = env.SANITY_DATASET || 'production';
-const site = (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:8001')).replace(/\/$/, '');
+// Keep production links independent of preview settings.
+const site = (env.VERCEL_ENV === 'production'
+  ? 'https://desertlineoman.com'
+  : env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:8001')
+).replace(/\/$/, '');
 const BRAND = 'Desert Line';
 
 const esc = (s) => escapeHTML(String(s ?? ''));

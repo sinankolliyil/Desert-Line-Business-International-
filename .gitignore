@@ -9,3 +9,4 @@ dist/
 sent_emails/
 .claude/
 studio/categories.ndjson
+/unused/
